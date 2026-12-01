@@ -10,9 +10,7 @@ use Illuminate\Support\Str;
 
 class NoteController extends Controller
 {
-    /**
-     * Страница заметок (/notes)
-     */
+    
     public function index()
     {
         if (!Auth::check()) {
@@ -29,16 +27,14 @@ class NoteController extends Controller
         return view('notes', compact('pinnedNotes', 'otherNotes'));
     }
 
-    /**
-     * Создание новой заметки
-     */
+    
     public function store(Request $request)
     {
         $validated = $request->validate([
             'title'      => 'nullable|string|max:255',
             'content'    => 'nullable|string|max:65535',
             'is_pinned'  => 'nullable|boolean',
-            'attachment' => 'nullable|file|max:10240', // до 10 МБ
+            'attachment' => 'nullable|file|max:10240', 
         ]);
 
         $title = trim((string) ($validated['title'] ?? ''));
@@ -74,9 +70,7 @@ class NoteController extends Controller
         ]);
     }
 
-    /**
-     * Обновление заметки
-     */
+    
     public function update(Request $request, Note $note)
     {
         if ($note->user_id !== Auth::id()) {
@@ -122,9 +116,7 @@ class NoteController extends Controller
         ]);
     }
 
-    /**
-     * Переключение закрепления (булавка)
-     */
+    
     public function togglePin(Note $note)
     {
         if ($note->user_id !== Auth::id()) {
@@ -141,9 +133,7 @@ class NoteController extends Controller
         ]);
     }
 
-    /**
-     * Удаление заметки
-     */
+    
     public function destroy(Note $note)
     {
         if ($note->user_id !== Auth::id()) {
@@ -159,24 +149,20 @@ class NoteController extends Controller
         return response()->json(['success' => true]);
     }
 
-    /**
-     * Очистка HTML от опасных тегов и атрибутов, сохраняя базовое форматирование.
-     */
+    
     private function sanitizeHtml(string $html): string
     {
         $allowedTags = '<b><strong><i><em><u><h1><h2><p><br><ul><ol><li><div><span>';
         $cleaned = strip_tags($html, $allowedTags);
 
-        // Удаляем inline-обработчики событий (onclick, onerror и т.д.) и javascript:-ссылки
+        
         $cleaned = preg_replace('/\s+on[a-z]+\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s>]+)/iu', '', $cleaned) ?? $cleaned;
         $cleaned = preg_replace('/\s+style\s*=\s*(?:"[^"]*"|\'[^\']*\')/iu', '', $cleaned) ?? $cleaned;
 
         return trim($cleaned);
     }
 
-    /**
-     * Сохраняет прикреплённый файл в public/uploads/notes.
-     */
+    
     private function saveAttachment($file): array
     {
         $dir = public_path('uploads/notes');

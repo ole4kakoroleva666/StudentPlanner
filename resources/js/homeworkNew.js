@@ -1,4 +1,5 @@
-document.addEventListener('DOMContentLoaded', function () {
+﻿import './header.js';
+function init() {
     const SUBJECTS_KEY = 'studentplanner_hw_subjects';
 
     const form = document.querySelector('#newHomeworkForm');
@@ -247,4 +248,6 @@ document.addEventListener('DOMContentLoaded', function () {
             setTimeout(() => toast.remove(), 400);
         }, 1000);
     }
-});
+}
+
+init();

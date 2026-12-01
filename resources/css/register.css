@@ -101,7 +101,7 @@ body {
 
 .register-btn:active {
     background-color: #3C3E4C;
-    transform: scale(1); /*для клика*/
+    transform: scale(1); 
 }
 
 .login-link {
@@ -128,7 +128,7 @@ body {
     position: relative;
 }
 
-/* Стили для сообщений об ошибках */
+
 .error-message {
     color: #e74c3c;
     font-family: "RobotoRegular";
@@ -148,7 +148,7 @@ body {
     font-size: 14px;
 }
 
-/* Стили для успешных уведомлений */
+
 .alert-success {
     background-color: #efe;
     border: 1px solid #27ae60;

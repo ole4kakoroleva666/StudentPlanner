@@ -10,9 +10,7 @@ use Illuminate\Support\Str;
 
 class PersonalFileController extends Controller
 {
-    /**
-     * Страница личных файлов (/privateFiels)
-     */
+    
     public function index()
     {
         $files = PersonalFile::where('user_id', Auth::id())
@@ -26,13 +24,11 @@ class PersonalFileController extends Controller
         return view('privateFiels', compact('files'));
     }
 
-    /**
-     * Загрузка нового личного файла
-     */
+    
     public function store(Request $request)
     {
         $request->validate([
-            'file' => 'required|file|max:20480', // до 20 МБ
+            'file' => 'required|file|max:20480', 
         ], [
             'file.required' => 'Выберите файл для загрузки.',
             'file.max' => 'Размер файла не должен превышать 20 МБ.',
@@ -60,9 +56,7 @@ class PersonalFileController extends Controller
         ]);
     }
 
-    /**
-     * Скачивание личного файла
-     */
+    
     public function download(PersonalFile $file)
     {
         if ($file->user_id !== Auth::id()) {
@@ -76,9 +70,7 @@ class PersonalFileController extends Controller
         return Storage::disk('local')->download($file->stored_path, $file->original_name);
     }
 
-    /**
-     * Удаление личного файла
-     */
+    
     public function destroy(PersonalFile $file)
     {
         if ($file->user_id !== Auth::id()) {
@@ -94,6 +86,27 @@ class PersonalFileController extends Controller
         return response()->json(['success' => true]);
     }
 
+    public function rename(Request $request, PersonalFile $file)
+    {
+        if ($file->user_id !== Auth::id()) {
+            return response()->json(['error' => 'Доступ запрещён'], 403);
+        }
+
+        $validated = $request->validate([
+            'original_name' => 'required|string|max:255',
+        ], [
+            'original_name.required' => 'Введите название файла.',
+            'original_name.max'      => 'Название слишком длинное.',
+        ]);
+
+        $file->update(['original_name' => trim($validated['original_name'])]);
+
+        return response()->json([
+            'success'       => true,
+            'original_name' => $file->original_name,
+        ]);
+    }
+
     private function serializeFile(PersonalFile $file): array
     {
         return [
@@ -102,6 +115,7 @@ class PersonalFileController extends Controller
             'created_at_formatted' => $file->created_at?->format('d.m.y') ?? '',
             'size'                 => $file->size,
             'download_url'         => route('private-files.download', $file),
+            'rename_url'           => route('private-files.rename', $file),
             'delete_url'           => route('private-files.destroy', $file),
         ];
     }

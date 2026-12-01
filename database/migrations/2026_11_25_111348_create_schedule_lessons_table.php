@@ -11,7 +11,7 @@ return new class extends Migration
         Schema::create('schedule_lessons', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
-            $table->unsignedTinyInteger('day_of_week'); // 1 (Пн) - 6 (Сб)
+            $table->unsignedTinyInteger('day_of_week'); 
             $table->string('time_range', 50);
             $table->string('subject', 150);
             $table->string('classroom', 50)->nullable();

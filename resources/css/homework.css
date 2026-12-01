@@ -4,58 +4,6 @@ body {
     background-color: #F5F6FF;
 }
 
-/* ==========================================
-   ЗАГОЛОВОК С ФИКСИРОВАННОЙ СТРЕЛКОЙ НАЗАД
-   ========================================== */
-.title {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    width: 100%;
-    min-height: 5.4rem;
-    margin-bottom: 3.5rem;
-}
-
-.title > a {
-    position: absolute;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 5.8rem;
-    height: 5.8rem;
-    border-radius: 50%;
-    transition: background-color 0.2s ease, transform 0.15s ease;
-}
-
-.title > a:hover {
-    background-color: rgba(99, 106, 163, 0.12);
-    transform: translateY(-50%) scale(1.06);
-}
-
-.title > a:active {
-    transform: translateY(-50%) scale(0.96);
-}
-
-.title > a > img,
-.title > img {
-    width: 5.3rem;
-    height: 5.3rem;
-}
-
-.title > p {
-    font-size: 3.6rem;
-    font-family: 'JostSemiBold', sans-serif;
-    color: #3C3E4C;
-}
-
-/* ==========================================
-   ВЕРХНИЙ БЛОК: КНОПКА ДОБАВИТЬ
-   ========================================== */
-
 .create-my-homework {
     display: flex;
     flex-direction: column;
@@ -96,7 +44,6 @@ body {
     transform: translateY(0);
 }
 
-/* Заголовок — по ширине списка, прижат влево */
 .subtitle {
     font-size: 2.4rem;
     font-family: "JostSemiBold", sans-serif;
@@ -106,9 +53,6 @@ body {
     display: block;
 }
 
-/* ==========================================
-   СПИСОК ДОМАШНИХ ЗАДАНИЙ (КАРТОЧКИ)
-   ========================================== */
 .my-homework {
     max-width: 90rem;
     margin: 0 auto 10rem auto;
@@ -234,7 +178,6 @@ body {
     transform: scale(0.95);
 }
 
-/* Пустое состояние */
 .empty-state {
     text-align: center;
     padding: 6rem 2rem;
@@ -243,9 +186,6 @@ body {
     font-family: "RobotoRegular", sans-serif;
 }
 
-/* ==========================================
-   ПАНЕЛЬ УПРАВЛЕНИЯ: СОРТИРОВКА И ПОИСК
-   ========================================== */
 .hw-controls {
     max-width: 90rem;
     margin: 0 auto 2.4rem auto;
@@ -269,7 +209,6 @@ body {
     gap: 1.2rem;
 }
 
-/* Переключатель сортировки (Segmented Toggle) */
 .hw-sort-toggle {
     display: inline-flex;
     background-color: #EAEFFC;
@@ -302,13 +241,14 @@ body {
 }
 
 .hw-search {
-    height: 4.2rem;
-    width: 34rem;
+    height: 4.6rem;
+    width: 40rem;
+    max-width: 100%;
     background-color: #F8F9FE;
     border: 0.15rem solid #BEC4E3;
     border-radius: 2rem;
-    padding: 0 1.8rem;
-    font-size: 1.35rem;
+    padding: 0 2rem;
+    font-size: 1.6rem;
     font-family: "RobotoRegular", sans-serif;
     color: #3C3E4C;
     outline: none;
@@ -316,7 +256,7 @@ body {
 }
 
 .hw-search::placeholder {
-    font-size: 1.3rem;
+    font-size: 1.55rem;
     color: #9AA0C3;
 }
 
@@ -324,9 +264,6 @@ body {
     border-color: #636AA3;
 }
 
-/* ==========================================
-   АДАПТИВНОСТЬ
-   ========================================== */
 @media (max-width: 768px) {
     .one-homework {
         flex-direction: column;
@@ -342,7 +279,11 @@ body {
 
     .hw-controls {
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch;
+    }
+
+    .hw-filter-group {
+        width: 100%;
     }
 
     .hw-search {

@@ -12,20 +12,16 @@ use Illuminate\Support\Str;
 
 class AuthController extends Controller
 {
-    /**
-     * Показ страницы регистрации
-     */
+    
     public function showRegister()
     {
         return view('register');
     }
 
-    /**
-     * Обработка отправки формы регистрации
-     */
+    
     public function register(Request $request)
     {
-        // 1. Валидация входных данных
+        
         $validated = $request->validate([
             'email' => 'required|email|max:255|unique:users,email',
             'username' => 'required|string|min:3|max:20|unique:users,username',
@@ -43,34 +39,30 @@ class AuthController extends Controller
             'password.confirmed' => 'Пароли не совпадают',
         ]);
 
-        // 2. Создание пользователя в базе данных
+        
         $user = User::create([
             'email' => $validated['email'],
             'username' => $validated['username'],
             'password' => Hash::make($validated['password']),
         ]);
 
-        // 3. Автоматический вход в систему под созданным аккаунтом
+        
         Auth::login($user);
 
-        // 4. Перенаправление на главную страницу с сообщением об успехе
+        
         return redirect('/')->with('success', 'Регистрация прошла успешно!');
     }
 
-    /**
-     * Показ страницы входа
-     */
+    
     public function showLogin()
     {
         return view('login');
     }
 
-    /**
-     * Обработка отправки формы входа
-     */
+    
     public function login(Request $request)
     {
-        // 1. Валидация полей
+        
         $credentials = $request->validate([
             'login' => 'required|string',
             'password' => 'required|string',
@@ -79,24 +71,22 @@ class AuthController extends Controller
             'password.required' => 'Введите пароль',
         ]);
 
-        // 2. Определяем, что ввёл пользователь: email или username
+        
         $fieldType = filter_var($credentials['login'], FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
 
-        // 3. Попытка аутентификации
+        
         if (Auth::attempt([$fieldType => $credentials['login'], 'password' => $credentials['password']])) {
-            $request->session()->regenerate(); // Защита от фиксации сессии (безопасность)
-            return redirect()->intended('/');   // Перенаправляем на главную
+            $request->session()->regenerate(); 
+            return redirect()->intended('/');   
         }
 
-        // 4. Если пароль или логин не подошли — возвращаем назад с ошибкой
+        
         return back()->withErrors([
             'login' => 'Неверное имя пользователя/email или пароль.',
         ])->onlyInput('login');
     }
 
-    /**
-     * Выход из аккаунта
-     */
+    
     public function logout(Request $request)
     {
         Auth::logout();
@@ -106,9 +96,7 @@ class AuthController extends Controller
         return redirect('/login');
     }
 
-    /**
-     * Запрос на восстановление пароля (поп-ап на странице входа)
-     */
+    
     public function sendResetLink(Request $request)
     {
         $validated = $request->validate([
@@ -152,9 +140,7 @@ class AuthController extends Controller
         ]);
     }
 
-    /**
-     * Страница ввода нового пароля по токену
-     */
+    
     public function showResetPassword(Request $request, string $token)
     {
         return view('reset-password', [
@@ -163,9 +149,7 @@ class AuthController extends Controller
         ]);
     }
 
-    /**
-     * Сохранение нового пароля
-     */
+    
     public function resetPassword(Request $request)
     {
         $validated = $request->validate([

@@ -147,7 +147,7 @@ body {
     text-decoration: underline;
 }
 
-/* Стили для сообщений об ошибках */
+
 .error-message {
     color: #e74c3c;
     font-family: "RobotoRegular";
@@ -314,10 +314,6 @@ body {
     }
 }
 
-
-/* ==========================================
-   ПОП-АП ВОССТАНОВЛЕНИЯ ПАРОЛЯ И СООБЩЕНИЯ
-   ========================================== */
 .alert-success {
     margin-top: 2rem;
     padding: 1.2rem 2rem;
@@ -457,4 +453,9 @@ body {
 
 .forgot-btn-submit:hover {
     background-color: #4f5691;
+}
+
+
+.reset-actions {
+    margin-top: 2.5rem;
 }

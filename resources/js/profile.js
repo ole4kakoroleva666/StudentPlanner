@@ -1,6 +1,7 @@
+﻿import './header.js';
 import { confirmDelete } from './confirmModal.js';
 
-document.addEventListener('DOMContentLoaded', () => {
+function init() {
     const page = document.getElementById('profilePage');
     if (!page) return;
 
@@ -24,9 +25,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 3000);
     }
 
-    // ==========================
-    // Загрузка и удаление аватарки
-    // ==========================
     const avatarInput = document.getElementById('avatarInput');
     const avatarImage = document.getElementById('avatarImage');
     const avatarDropzone = document.getElementById('avatarDropzone');
@@ -154,14 +152,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // ==========================
-    // Редактирование полей профиля
-    // ==========================
     const nicknameEl = document.getElementById('profileNickname');
     const groupBadgeEl = document.getElementById('profileGroupBadge');
 
     function closeEditor(fieldName) {
-        const field = page.querySelector(`.info-tile[data-field="${fieldName}"]`);
+        const field = page.querySelector(`.profile-item[data-field="${fieldName}"]`);
         if (!field) return;
 
         const display = field.querySelector(`[data-field-display="${fieldName}"]`);
@@ -177,7 +172,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function openEditor(fieldName) {
-        const field = page.querySelector(`.info-tile[data-field="${fieldName}"]`);
+        const field = page.querySelector(`.profile-item[data-field="${fieldName}"]`);
         if (!field) return;
 
         const display = field.querySelector(`[data-field-display="${fieldName}"]`);
@@ -191,7 +186,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (editBtn) editBtn.hidden = true;
         if (editor) {
             editor.hidden = false;
-            const firstInput = editor.querySelector('.field-input');
+            const firstInput = editor.querySelector('.item-input');
             firstInput?.focus();
         }
     }
@@ -218,7 +213,7 @@ document.addEventListener('DOMContentLoaded', () => {
     page.querySelectorAll('[data-save]').forEach((btn) => {
         btn.addEventListener('click', async () => {
             const fieldName = btn.dataset.save;
-            const field = page.querySelector(`.info-tile[data-field="${fieldName}"]`);
+            const field = page.querySelector(`.profile-item[data-field="${fieldName}"]`);
             if (!field) return;
 
             const errorEl = field.querySelector(`[data-error="${fieldName}"]`);
@@ -266,7 +261,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     return;
                 }
 
-                const input = field.querySelector(`[data-editor="${fieldName}"] .field-input`);
+                const input = field.querySelector(`[data-editor="${fieldName}"] .item-input`);
                 const value = input ? input.value.trim() : '';
 
                 const response = await fetch(infoUrl, {
@@ -316,4 +311,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
-});
+}
+
+init();

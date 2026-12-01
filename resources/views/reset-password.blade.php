@@ -37,7 +37,7 @@
                         <input type="password" name="password_confirmation" placeholder="Повторите новый пароль" required>
                     </div>
 
-                    <div class="login-actions" style="margin-top: 2.5rem;">
+                    <div class="login-actions reset-actions">
                         <button type="submit" class="login-btn">Сохранить пароль</button>
                         <div class="register-link">
                             <a href="/login">Вернуться ко входу</a>

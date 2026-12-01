@@ -1,4 +1,4 @@
-@import './base.css';
+﻿@import './base.css';
 
 body {
     background-color: #F5F6FF;
@@ -10,52 +10,19 @@ body {
     box-sizing: border-box;
 }
 
-/* Контейнер берется единым из base.css (120rem) */
 
-.title {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    width: 100%;
-    min-height: 5.4rem;
-    margin-bottom: 2rem;
-}
 
-.title > a {
-    position: absolute;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 5.8rem;
-    height: 5.8rem;
-    border-radius: 50%;
-    transition: background-color 0.2s ease, transform 0.15s ease;
-}
 
-.title > a:hover {
-    background-color: rgba(99, 106, 163, 0.12);
-    transform: translateY(-50%) scale(1.06);
-}
 
-.title > a:active {
-    transform: translateY(-50%) scale(0.96);
-}
 
-.title > p {
-    font-size: 3.6rem;
-    font-family: "JostSemiBold", sans-serif;
-    color: #3C3E4C;
-}
 
-.title > a > img,
-.title > img {
-    width: 5.3rem;
-    height: 5.3rem;
-}
+
+
+
+
+
+
+
 
 .week-mont {
     display: flex;
@@ -419,12 +386,12 @@ body {
 }
 
 
-/* Уменьшаем текст ДЗ, чтобы выглядело компактно и аккуратно */
+
 .homework-task {
     font-size: 1.5rem;
 }
 
-/* Поле ввода заметок в стиле главной страницы */
+
 .note-input-box {
     margin-bottom: 2rem;
 }
@@ -482,9 +449,7 @@ body {
         padding: 0 2rem;
     }
 
-    .title {
-        margin-top: 2rem;
-    }
+    
 
     .week-mont {
         align-items: flex-start;
@@ -551,21 +516,9 @@ body {
         padding: 0 1.5rem;
     }
 
-    .title {
-        justify-content: flex-start;
-        margin-bottom: 2rem;
-        margin-top: 1rem;
-    }
+    
 
-    .title>img {
-        position: relative;
-        left: auto;
-        top: auto;
-        transform: none;
-        width: 4rem;
-        height: 4rem;
-        margin-right: 1rem;
-    }
+    
 
     .week-mont {
         align-items: center;
@@ -681,10 +634,7 @@ body {
         padding: 0 1rem;
     }
 
-    .title>img {
-        width: 3.5rem;
-        height: 3.5rem;
-    }
+    
 
     .month {
         font-size: 3rem;
@@ -746,9 +696,7 @@ body {
     }
 }
 
-/* ==========================================
-   ФИКСИРОВАННЫЙ РАЗМЕР И СКРОЛЛ ДЛЯ СПИСКОВ
-   ========================================== */
+
 .homework-tasks {
     max-height: 22rem;
     overflow-y: auto;
@@ -802,7 +750,6 @@ body {
 #lessonsContainer::-webkit-scrollbar-thumb:hover {
     background: #636AA3;
 }
-
 
 @media (max-width: 768px) {
     .shedule-calendarOneDay,

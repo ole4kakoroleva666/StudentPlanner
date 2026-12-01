@@ -1,12 +1,3 @@
-/**
- * Показывает фирменное модальное окно подтверждения удаления.
- * @param {Object} options
- * @param {string} [options.title='Удалить элемент?']
- * @param {string} [options.message='Вы уверены, что хотите удалить это?']
- * @param {string} [options.confirmText='Удалить']
- * @param {string} [options.cancelText='Отмена']
- * @returns {Promise<boolean>}
- */
 export function confirmDelete({
     title = 'Удалить элемент?',
     message = 'Вы уверены, что хотите удалить это?',

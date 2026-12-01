@@ -12,9 +12,7 @@ use Illuminate\Support\Facades\Auth;
 
 class TaskController extends Controller
 {
-    /**
-     * 1. Главная страница (задачи текущего пользователя)
-     */
+    
     public function index()
     {
         if (!Auth::check()) {
@@ -60,9 +58,7 @@ class TaskController extends Controller
         return view('index', compact('tasks', 'notes', 'files', 'homeworksData', 'scheduleData'));
     }
 
-    /**
-     * 2. Отдельная страница задач (/task)
-     */
+    
     public function taskPage()
     {
         if (!Auth::check()) {
@@ -76,9 +72,7 @@ class TaskController extends Controller
         return view('task', compact('tasks'));
     }
 
-    /**
-     * 3. Сохранение новой задачи
-     */
+    
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -111,9 +105,7 @@ class TaskController extends Controller
         return back();
     }
 
-    /**
-     * 4. Переключение статуса задачи галочкой (завершена / в очередь)
-     */
+    
     public function toggle(Task $task)
     {
         if ($task->user_id !== Auth::id()) {
@@ -137,9 +129,7 @@ class TaskController extends Controller
         ]);
     }
 
-    /**
-     * 5. Обновление статуса задачи (todo, in_progress, completed)
-     */
+    
     public function updateStatus(Request $request, Task $task)
     {
         if ($task->user_id !== Auth::id()) {
@@ -162,9 +152,7 @@ class TaskController extends Controller
         ]);
     }
 
-    /**
-     * 6. Удаление задачи
-     */
+    
     public function destroy(Task $task)
     {
         if ($task->user_id !== Auth::id()) {

@@ -4,11 +4,6 @@ body {
     background-color: #F5F6FF;
 }
 
-/* Заголовок .title и стрелка наследуются напрямую из base.css, как на всех остальных страницах */
-
-/* ==========================================
-   УПРАВЛЕНИЕ МЕСЯЦЕМ И ГОДОМ (АККУРАТНАЯ ПЛАШКА)
-   ========================================== */
 .month-controls {
     display: flex;
     justify-content: flex-end;
@@ -79,9 +74,6 @@ body {
     color: #636AA3;
 }
 
-/* ==========================================
-   ОСНОВНАЯ КАРТОЧКА КАЛЕНДАРЯ (ЗАКРУГЛЕННАЯ)
-   ========================================== */
 .calendar-wrapper {
     background-color: #FFFFFF;
     border-radius: 2.4rem;
@@ -92,7 +84,6 @@ body {
     margin-bottom: 6rem;
 }
 
-/* Заголовки дней недели — мягкие закруглённые плашки */
 .calendar-header {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
@@ -112,14 +103,12 @@ body {
     border: 0.1rem solid #EFF1F9;
 }
 
-/* Сетка дней */
 .calendar-grid {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
     gap: 1.2rem;
 }
 
-/* Карточка одного дня — закругленная и интерактивная */
 .day {
     display: flex;
     flex-direction: column;
@@ -153,7 +142,6 @@ body {
     line-height: 1;
 }
 
-/* Маркеры событий (пары и ДЗ) — аккуратные плашки */
 .day-markers {
     display: flex;
     align-items: center;
@@ -185,7 +173,6 @@ body {
     line-height: 1;
 }
 
-/* Сегодняшний день — яркий акцент в фирменном стиле */
 .day.day-today {
     background: linear-gradient(135deg, #636AA3 0%, #4E558E 100%);
     border-color: #636AA3;
@@ -216,7 +203,6 @@ body {
     transform: translateY(-3px);
 }
 
-/* Дни предыдущего и следующего месяцев — мягко приглушены */
 .day.prev-month,
 .day.next-month {
     background-color: #FBFBFE;
@@ -236,9 +222,6 @@ body {
     border-color: #D6DAEE;
 }
 
-/* ==========================================
-   АДАПТИВНОСТЬ
-   ========================================== */
 @media (max-width: 1200px) {
     .calendar-wrapper {
         padding: 2rem;
@@ -281,91 +264,131 @@ body {
     }
 }
 
+.day-short {
+    display: none;
+}
+
 @media (max-width: 768px) {
+    .month-controls {
+        justify-content: stretch;
+    }
+
+    .calendar-page-nav {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .day-full {
+        display: none;
+    }
+
+    .day-short {
+        display: inline;
+    }
+
     .calendar-wrapper {
-        padding: 1.5rem 1rem;
-        border-radius: 1.8rem;
+        padding: 2.2rem 1.6rem;
+        border-radius: 2rem;
         margin-bottom: 4rem;
     }
 
     .calendar-header,
     .calendar-grid {
-        gap: 0.5rem;
+        gap: 1rem 0.4rem;
     }
 
     .week-day {
-        font-size: 1.1rem;
-        padding: 0.6rem 0.2rem;
-        border-radius: 0.8rem;
+        background-color: transparent;
+        color: #BEC4E3;
+        text-transform: uppercase;
+        font-family: 'RobotoRegular', sans-serif;
+        font-size: 1.5rem;
+        padding: 0.4rem 0;
+        border-radius: 0;
     }
 
     .day {
-        min-height: 7.5rem;
-        padding: 0.6rem 0.4rem;
-        border-radius: 1rem;
+        width: 4.2rem;
+        height: 4.2rem;
+        min-height: unset;
+        margin: 0 auto;
+        padding: 0;
+        border: none;
+        border-radius: 50%;
+        background-color: transparent;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .day:hover {
+        transform: none;
+        box-shadow: none;
+        background-color: rgba(99, 106, 163, 0.15);
+    }
+
+    .day.day-prev,
+    .day.day-next {
+        background-color: transparent;
+        border: none;
+        opacity: 1;
+    }
+
+    .day.day-prev .day-number,
+    .day.day-next .day-number {
+        color: #BEC4E3;
+    }
+
+    .day.day-today {
+        background: #636AA3;
+        box-shadow: none;
+        transform: none;
+    }
+
+    .day.day-today:hover {
+        background: #52598c;
+        box-shadow: none;
+        transform: none;
     }
 
     .day-number {
-        font-size: 1.4rem;
+        font-family: 'RobotoRegular', sans-serif;
+        font-size: 1.7rem;
+        align-self: center;
     }
 
     .day-markers {
-        gap: 0.4rem;
-    }
-
-    .marker {
-        padding: 0.2rem 0.4rem;
-        border-radius: 0.6rem;
-    }
-
-    .marker img {
-        width: 1.5rem;
-        height: 1.5rem;
-    }
-
-    .marker-count {
-        font-size: 1.1rem;
+        display: none;
     }
 }
 
 @media (max-width: 480px) {
     .calendar-wrapper {
         max-width: 100%;
+        padding: 1.8rem 1rem;
         overflow: hidden;
     }
 
     .calendar-header,
     .calendar-grid {
-        gap: 0.3rem;
+        gap: 0.8rem 0.2rem;
         min-width: 0;
     }
 
     .week-day {
-        font-size: 0.95rem;
-        padding: 0.5rem 0.1rem;
+        font-size: 1.4rem;
+        padding: 0.4rem 0;
         min-width: 0;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
     }
 
     .day {
-        min-height: 6rem;
+        width: 3.8rem;
+        height: 3.8rem;
+        min-height: unset;
         min-width: 0;
-        padding: 0.4rem 0.2rem;
-        border-radius: 0.8rem;
+        padding: 0;
     }
 
     .day-number {
-        font-size: 1.2rem;
-    }
-
-    .marker img {
-        width: 1.2rem;
-        height: 1.2rem;
-    }
-
-    .marker-count {
-        font-size: 1rem;
+        font-size: 1.6rem;
     }
 }

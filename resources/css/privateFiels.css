@@ -4,9 +4,6 @@ body {
     background-color: #F5F6FF;
 }
 
-/* ==========================================
-   ОБЩАЯ ШИРИНА БЛОКОВ (КАК НА СТРАНИЦАХ ЗАДАЧ И ДЗ)
-   ========================================== */
 .upload-card,
 .files-subtitle,
 .main-private-fiels,
@@ -16,9 +13,6 @@ body {
     margin-right: auto;
 }
 
-/* ==========================================
-   БЛОК ЗАГРУЗКИ ФАЙЛА (КЛИК ПО ПАПКЕ)
-   ========================================== */
 .upload-card {
     background-color: rgba(99, 106, 163, 0.06);
     border-radius: 1.8rem;
@@ -130,9 +124,6 @@ body {
     color: #2E7D32;
 }
 
-/* ==========================================
-   СПИСОК ЛИЧНЫХ ФАЙЛОВ (КАРТОЧКИ)
-   ========================================== */
 .files-subtitle {
     font-size: 2.2rem;
     font-family: "JostSemiBold", sans-serif;
@@ -147,9 +138,6 @@ body {
     margin-bottom: 4rem;
 }
 
-/* ==========================================
-   ПАГИНАЦИЯ
-   ========================================== */
 .files-pagination {
     display: flex;
     align-items: center;
@@ -310,9 +298,6 @@ a.page-btn:hover {
     object-fit: contain;
 }
 
-/* ==========================================
-   ПУСТОЕ СОСТОЯНИЕ
-   ========================================== */
 .files-empty-state {
     background-color: #FFFFFF;
     border-radius: 1.8rem;
@@ -344,9 +329,6 @@ a.page-btn:hover {
     color: #7D8198;
 }
 
-/* ==========================================
-   АДАПТИВНОСТЬ
-   ========================================== */
 @media (max-width: 768px) {
     .upload-card {
         flex-direction: column;
@@ -391,4 +373,66 @@ a.page-btn:hover {
         width: 3.6rem;
         height: 3.6rem;
     }
+}
+
+
+.private-fiels-edit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.6rem;
+    height: 3.6rem;
+    border-radius: 1rem;
+    background-color: #F5F6FF;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.private-fiels-edit:hover {
+    background-color: #E6E7F6;
+    transform: translateY(-1px);
+}
+
+.private-fiels-edit img {
+    width: 1.8rem;
+    height: 1.8rem;
+    object-fit: contain;
+}
+
+.file-rename-box {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    width: 100%;
+}
+
+.file-rename-input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.6rem 1rem;
+    border: 0.1rem solid #636AA3;
+    border-radius: 0.8rem;
+    font-size: 1.6rem;
+    color: #3C3E4C;
+    background-color: #FFFFFF;
+}
+
+.file-rename-save,
+.file-rename-cancel {
+    padding: 0.6rem 1rem;
+    border-radius: 0.8rem;
+    font-size: 1.4rem;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.file-rename-save {
+    background-color: #636AA3;
+    color: #FFFFFF;
+}
+
+.file-rename-cancel {
+    background-color: #E6E7F6;
+    color: #3C3E4C;
 }

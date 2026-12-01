@@ -22,9 +22,7 @@ class CalendarController extends Controller
         return view('calendarOneDay');
     }
 
-    /**
-     * События на месяц: GET /calendar/events?year=2026&month=11
-     */
+    
     public function events(Request $request)
     {
         $year = (int) $request->query('year', now()->year);
@@ -58,26 +56,23 @@ class CalendarController extends Controller
         for ($d = 1; $d <= $start->daysInMonth; $d++) {
             $date = Carbon::createFromDate($year, $month, $d);
             $dateStr = $date->format('Y-m-d');
-            // В Carbon dayOfWeekIso: 1 = Пн .. 7 = Вс
+            
             $isoDay = $date->dayOfWeekIso;
 
             $lessonsCount = $isoDay <= 6 ? 4 : 0;
             $hwCount = $homeworksByDate->get($dateStr)?->count() ?? 0;
-            $notesCount = $notesByDate->get($dateStr)?->count() ?? 0;
             $tasksCount = $tasksByDate->get($dateStr)?->count() ?? 0;
 
             $result[$dateStr] = [
                 'lessons'  => $lessonsCount,
-                'homework' => $hwCount + $notesCount + $tasksCount,
+                'homework' => $hwCount + $tasksCount,
             ];
         }
 
         return response()->json($result);
     }
 
-    /**
-     * Данные конкретного дня: GET /calendar/day?date=YYYY-MM-DD
-     */
+    
     public function dayData(Request $request)
     {
         $dateStr = $request->query('date', now()->toDateString());
@@ -103,20 +98,20 @@ class CalendarController extends Controller
                 'text'    => $hw->description,
             ]);
 
-        $dayNotes = DayNote::where('user_id', $userId)
-            ->whereDate('date', $date->toDateString())
+        $dayTasks = Task::where('user_id', $userId)
+            ->whereDate('deadline', $date->toDateString())
             ->orderBy('id')
             ->get()
-            ->map(fn (DayNote $n) => [
-                'id'        => $n->id,
-                'text'      => $n->content,
-                'completed' => (bool) $n->is_completed,
+            ->map(fn (Task $t) => [
+                'id'        => $t->id,
+                'text'      => $t->title,
+                'completed' => (bool) $t->is_completed,
             ]);
 
         return response()->json([
             'lessons'   => $lessons->values(),
             'homeworks' => $homeworks->values(),
-            'notes'     => $dayNotes->values(),
+            'tasks'     => $dayTasks->values(),
         ]);
     }
 

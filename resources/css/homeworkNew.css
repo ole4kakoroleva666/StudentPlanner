@@ -4,57 +4,6 @@ body {
     background-color: #F5F6FF;
 }
 
-/* ==========================================
-   ЗАГОЛОВОК С ФИКСИРОВАННОЙ СТРЕЛКОЙ НАЗАД
-   ========================================== */
-.title {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    width: 100%;
-    min-height: 5.4rem;
-    margin-bottom: 4rem;
-}
-
-.title > a {
-    position: absolute;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 5.8rem;
-    height: 5.8rem;
-    border-radius: 50%;
-    transition: background-color 0.2s ease, transform 0.15s ease;
-}
-
-.title > a:hover {
-    background-color: rgba(99, 106, 163, 0.12);
-    transform: translateY(-50%) scale(1.06);
-}
-
-.title > a:active {
-    transform: translateY(-50%) scale(0.96);
-}
-
-.title > a > img,
-.title > img {
-    width: 5.3rem;
-    height: 5.3rem;
-}
-
-.title > p {
-    font-size: 3.6rem;
-    font-family: 'JostSemiBold', sans-serif;
-    color: #3C3E4C;
-}
-
-/* ==========================================
-   КАРТОЧКА ФОРМЫ СОЗДАНИЯ ДЗ
-   ========================================== */
 .create-homework-card {
     max-width: 84rem;
     margin: 0 auto 10rem auto;
@@ -110,7 +59,6 @@ body {
     color: #BEC4E3;
 }
 
-/* Обертка для поля даты */
 .date-input-wrapper {
     position: relative;
     display: flex;
@@ -122,7 +70,6 @@ body {
     padding-right: 5rem;
 }
 
-/* Скрытый нативный date-пикер */
 .date-picker-native {
     position: absolute;
     right: 1.8rem;
@@ -136,7 +83,6 @@ body {
     z-index: 1;
 }
 
-/* Иконка календаря — кликабельная и на месте */
 .date-input-wrapper img {
     position: absolute;
     right: 1.8rem;
@@ -155,9 +101,6 @@ body {
     transform: translateY(-50%) scale(1.1);
 }
 
-/* ==========================================
-   ПРИКРЕПЛЕНИЕ ФАЙЛА
-   ========================================== */
 .upload-file {
     display: flex;
     align-items: center;
@@ -202,9 +145,6 @@ body {
     background-color: rgba(99, 106, 163, 0.08);
 }
 
-/* ==========================================
-   КНОПКА ОТПРАВКИ ФОРМЫ
-   ========================================== */
 .create-button {
     margin-top: 3.6rem;
 }
@@ -233,9 +173,6 @@ body {
     transform: translateY(0);
 }
 
-/* ==========================================
-   АДАПТИВНОСТЬ
-   ========================================== */
 @media (max-width: 768px) {
     .create-homework-card {
         padding: 2.5rem 2rem;
@@ -248,9 +185,6 @@ body {
     }
 }
 
-/* ==========================================
-   АВТОДОПОЛНЕНИЕ ПРЕДМЕТОВ (ВЫПАДАЮЩИЙ СПИСОК)
-   ========================================== */
 .subject-suggestions {
     display: none;
     position: absolute;
@@ -281,9 +215,6 @@ body {
     color: #636AA3;
 }
 
-/* ==========================================
-   СООБЩЕНИЯ ОБ ОШИБКАХ ПОД ПОЛЯМИ
-   ========================================== */
 .field-error {
     font-size: 1.3rem;
     font-family: "RobotoRegular", sans-serif;
@@ -292,9 +223,6 @@ body {
     padding-left: 0.4rem;
 }
 
-/* ==========================================
-   ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ (TOAST)
-   ========================================== */
 .hw-toast {
     position: fixed;
     bottom: 4rem;

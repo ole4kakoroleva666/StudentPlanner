@@ -4,9 +4,6 @@ body {
     background-color: #F5F6FF;
 }
 
-/* ==========================================
-   ОБЩАЯ ШИРИНА БЛОКОВ СТРАНИЦЫ ЗАДАЧ
-   ========================================== */
 .task-create-card,
 .tasks-toolbar,
 .tasks-list {
@@ -15,9 +12,6 @@ body {
     margin-right: auto;
 }
 
-/* ==========================================
-   ВЕРХНИЙ БЛОК: СОЗДАНИЕ НОВОЙ ЗАДАЧИ
-   ========================================== */
 .task-create-card {
     background-color: #FFFFFF;
     border-radius: 1.8rem;
@@ -61,7 +55,6 @@ body {
     flex-shrink: 0;
 }
 
-/* Выбор срока сдачи (плашка с SVG иконкой календаря) */
 .task-deadline-picker {
     display: inline-flex;
     align-items: center;
@@ -121,7 +114,6 @@ body {
     display: inline-block;
 }
 
-/* Кнопка "Добавить" */
 .task-submit-btn {
     display: inline-flex;
     align-items: center;
@@ -153,9 +145,6 @@ body {
     transform: translateY(0);
 }
 
-/* ==========================================
-   ПАНЕЛЬ УПРАВЛЕНИЯ И ФИЛЬТРОВ (ТАБЫ)
-   ========================================== */
 .tasks-toolbar {
     display: flex;
     align-items: center;
@@ -209,9 +198,6 @@ body {
     color: #3C3E4C;
 }
 
-/* ==========================================
-   СПИСОК ЗАДАЧ (КАРТОЧКИ)
-   ========================================== */
 .tasks-list {
     margin-bottom: 10rem;
     display: flex;
@@ -237,7 +223,6 @@ body {
     box-shadow: 20px 25px 70px rgba(0, 0, 0, 0.07);
 }
 
-/* Чекбокс */
 .task-checkbox-wrapper {
     flex-shrink: 0;
     display: flex;
@@ -273,7 +258,6 @@ body {
     transform: translate(-50%, -60%) rotate(-45deg);
 }
 
-/* Текст задачи */
 .task-body {
     flex: 1;
     min-width: 0;
@@ -297,7 +281,6 @@ body {
     transition: color 0.2s ease;
 }
 
-/* Мета-данные (дедлайн + кнопка смены статуса + кнопка удаления) */
 .task-meta {
     display: flex;
     align-items: center;
@@ -323,7 +306,6 @@ body {
     height: 1.6rem;
 }
 
-/* Кнопки статуса ("В работу", "Отложить", "Вернуть") */
 .task-action-buttons {
     display: flex;
     align-items: center;
@@ -376,7 +358,6 @@ body {
     transform: translateY(-1px);
 }
 
-/* Кнопка удаления (корзина, как в домашке) */
 .task-delete-btn {
     width: 3.8rem;
     height: 3.8rem;
@@ -410,9 +391,6 @@ body {
     transform: scale(0.95);
 }
 
-/* ==========================================
-   СОСТОЯНИЕ: В РАБОТЕ
-   ========================================== */
 .task-item.is-in-progress {
     border: 0.1rem solid #F0F2FA;
     background-color: #FFFFFF;
@@ -430,9 +408,6 @@ body {
     align-items: center;
 }
 
-/* ==========================================
-   СОСТОЯНИЕ: ЗАДАЧА ВЫПОЛНЕНА
-   ========================================== */
 .task-item.is-completed {
     opacity: 0.65;
     background-color: #FAFAFF;
@@ -448,9 +423,6 @@ body {
     text-decoration: line-through;
 }
 
-/* ==========================================
-   ПУСТОЙ СПИСОК
-   ========================================== */
 .empty-state {
     text-align: center;
     padding: 6rem 2rem;
@@ -462,9 +434,6 @@ body {
     border: 0.1rem dashed #D0D4EA;
 }
 
-/* ==========================================
-   АДАПТИВНОСТЬ
-   ========================================== */
 @media (max-width: 768px) {
     .task-create-card {
         padding: 1.6rem;

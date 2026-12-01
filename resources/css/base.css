@@ -1,6 +1,4 @@
-﻿/* ==========================================
-   ПЕРЕМЕННЫЕ ЦВЕТОВ И ТЕМАТИКИ
-   ========================================== */
+﻿
 :root {
     --bg-main: #F5F6FF;
     --primary: #636AA3;
@@ -13,7 +11,7 @@
 }
 
 html {
-    font-size: 62.5%; /* 1rem = 10px */
+    font-size: 62.5%;
     overflow-x: clip;
     max-width: 100%;
 }
@@ -82,9 +80,6 @@ button:focus-visible {
     box-shadow: none;
 }
 
-/* ==========================================
-   ПОДКЛЮЧЕНИЕ ШРИФТОВ
-   ========================================== */
 @font-face {
     font-family: "RobotoRegular";
     src: url("../fonts/Roboto/static/Roboto-Regular.ttf") format("truetype");
@@ -120,9 +115,6 @@ button:focus-visible {
     src: url("../fonts/Jost/static/Jost-Medium.ttf") format("truetype");
 }
 
-/* ==========================================
-   ОБЩИЕ СТИЛИ ТЕКСТА И ССЫЛОК
-   ========================================== */
 h2 {
     font-size: 2.4rem;
     font-family: 'JostSemiBold', sans-serif;
@@ -141,9 +133,6 @@ a {
     padding: 0 2rem;
 }
 
-/* ==========================================
-   ФИРМЕННЫЙ СКРОЛЛБАР
-   ========================================== */
 ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
@@ -159,9 +148,6 @@ a {
     border-radius: 0.8rem;
 }
 
-/* ==========================================
-   ШАПКА И МЕНЮ НАВИГАЦИИ
-   ========================================== */
 header {
     background-color: var(--header-bg);
     display: flex;
@@ -412,10 +398,14 @@ header.is-menu-open .burger-line:nth-child(3) {
     color: #9AA0C3;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 768px) {
     .notif-dropdown {
-        width: min(30rem, calc(100vw - 2.4rem));
-        right: 0;
+        position: fixed;
+        top: 7.4rem;
+        left: 1.4rem;
+        right: 1.4rem;
+        width: auto;
+        max-width: none;
     }
 }
 
@@ -434,15 +424,14 @@ nav a>img.header-avatar {
     height: 4.6rem;
 }
 
-/* ==========================================
-   ОБЩИЙ ЗАГОЛОВОК СТР. СО СТРЕЛКОЙ «НАЗАД»
-   ========================================== */
 .title {
     display: flex;
     align-items: center;
     justify-content: center;
     position: relative;
-    margin-bottom: 6rem;
+    width: 100%;
+    min-height: 5.4rem;
+    margin-bottom: 5rem;
 }
 
 .title a {
@@ -452,6 +441,20 @@ nav a>img.header-avatar {
     transform: translateY(-50%);
     display: flex;
     align-items: center;
+    justify-content: center;
+    width: 5.8rem;
+    height: 5.8rem;
+    border-radius: 50%;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.title a:hover {
+    background-color: rgba(99, 106, 163, 0.12);
+    transform: translateY(-50%) scale(1.06);
+}
+
+.title a:active {
+    transform: translateY(-50%) scale(0.96);
 }
 
 .title img {
@@ -465,9 +468,6 @@ nav a>img.header-avatar {
     color: var(--text-dark);
 }
 
-/* ==========================================
-   ПОДВАЛ САЙТА (FOOTER)
-   ========================================== */
 footer {
     max-width: 100%;
     width: 100%;
@@ -546,9 +546,6 @@ footer {
     color: var(--text-dark);
 }
 
-/* ==========================================
-   АДАПТИВНОСТЬ ДЛЯ БАЗОВОГО КАРКАСА
-   ========================================== */
 @media (max-width: 1280px) {
     html {
         font-size: 60%;
@@ -667,9 +664,6 @@ footer {
     }
 }
 
-/* ==========================================
-   МОДАЛЬНОЕ ОКНО ПОДТВЕРЖДЕНИЯ УДАЛЕНИЯ
-   ========================================== */
 .sp-confirm-backdrop {
     position: fixed;
     inset: 0;

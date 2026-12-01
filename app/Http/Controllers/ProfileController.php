@@ -14,9 +14,7 @@ use Illuminate\Validation\Rule;
 
 class ProfileController extends Controller
 {
-    /**
-     * Страница профиля пользователя (/profile)
-     */
+    
     public function index()
     {
         $user = Auth::user();
@@ -31,9 +29,7 @@ class ProfileController extends Controller
         return view('profile', compact('user', 'stats'));
     }
 
-    /**
-     * Загрузка или обновление аватарки пользователя
-     */
+    
     public function updateAvatar(Request $request)
     {
         $request->validate([
@@ -66,9 +62,7 @@ class ProfileController extends Controller
         ]);
     }
 
-    /**
-     * Удаление аватарки (возврат к стандартной)
-     */
+    
     public function deleteAvatar()
     {
         $user = Auth::user();
@@ -87,9 +81,7 @@ class ProfileController extends Controller
         ]);
     }
 
-    /**
-     * Обновление основных данных профиля (username, email, study_group, bio)
-     */
+    
     public function updateInfo(Request $request)
     {
         $user = Auth::user();
@@ -138,9 +130,7 @@ class ProfileController extends Controller
         ]);
     }
 
-    /**
-     * Смена пароля пользователя
-     */
+    
     public function updatePassword(Request $request)
     {
         $request->validate([

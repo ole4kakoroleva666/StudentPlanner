@@ -1,7 +1,7 @@
-/* ===== ПОДКЛЮЧЕНИЕ БАЗОВЫХ СТИЛЕЙ ===== */
+
 @import './base.css';
 
-/* ===== ФОН И БАЗОВЫЕ НАСТРОЙКИ СТРАНИЦЫ ===== */
+
 body {
     background-color: #CFD3EB;
     min-height: 100vh;
@@ -14,23 +14,27 @@ body {
 
 .welcome-main {
     width: 100%;
-    padding: 5rem 6rem;
+    padding: 4rem 6rem;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-/* Главный двухколоночный контейнер */
+
 .welcome-container {
     width: 100%;
-    max-width: 155rem; /* Расширен для больших мониторов, чтобы не сжимался */
+    max-width: 155rem;
     margin: 0 auto;
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
     gap: 7rem;
 }
 
-/* ================================================= */
-/* ЛЕВАЯ КОЛОНКА (Логотип, текст, кнопки)            */
-/* ================================================= */
+
+
+
 .welcome-left {
     flex: 1;
     max-width: 60rem;
@@ -64,7 +68,7 @@ body {
     margin-bottom: 4rem;
 }
 
-/* Кнопки входа и регистрации */
+
 .login-actions {
     display: flex;
     gap: 2.2rem;
@@ -110,15 +114,15 @@ body {
     box-shadow: 0 0.8rem 2rem rgba(99, 106, 163, 0.45);
 }
 
-/* ================================================= */
-/* ПРАВАЯ КОЛОНКА (Заголовок + Карточки возможностей)*/
-/* ================================================= */
+
+
+
 .welcome-right {
     flex: 1.2;
     max-width: 76rem;
 }
 
-/* Заголовок над карточками */
+
 .cards-title {
     margin-bottom: 2.4rem;
 }
@@ -130,7 +134,7 @@ body {
     line-height: 1.2;
 }
 
-/* Сетка карточек (2 колонки x 3 ряда) */
+
 .cards {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -153,7 +157,7 @@ body {
     box-shadow: 0 1.4rem 3.8rem rgba(99, 106, 163, 0.22);
 }
 
-/* Иконка */
+
 .card-icon {
     width: 4.4rem;
     height: 4.4rem;
@@ -170,7 +174,7 @@ body {
     display: block;
 }
 
-/* Текст внутри карточки */
+
 .card-text h3 {
     color: #3C3E4C;
     font-family: "RobotoBold", sans-serif;
@@ -184,11 +188,11 @@ body {
     line-height: 1.45;
 }
 
-/* ================================================= */
-/* АДАПТИВНОСТЬ (ДЛЯ ВСЕХ УСТРОЙСТВ)                 */
-/* ================================================= */
 
-/* 1. БОЛЬШИЕ ЭКРАНЫ И 2K/4K (от 1800px) */
+
+
+
+
 @media (min-width: 1800px) {
     .welcome-container {
         max-width: 165rem;
@@ -208,7 +212,7 @@ body {
     }
 }
 
-/* 2. НОУТБУКИ И ПЛАНШЕТЫ (от 850px до 1200px) */
+
 @media (max-width: 1200px) {
     .welcome-main {
         padding: 5rem 3rem;
@@ -242,7 +246,7 @@ body {
     }
 }
 
-/* 3. МОБИЛЬНЫЕ ТЕЛЕФОНЫ (до 768px) */
+
 @media (max-width: 768px) {
     .welcome-main {
         padding: 4rem 2rem;
@@ -257,7 +261,7 @@ body {
         margin-bottom: 2rem;
     }
 
-    /* Уменьшаем огромный текст для телефона */
+    
     .main-text h1 {
         font-size: 3rem;
         line-height: 1.3;
@@ -270,7 +274,7 @@ body {
         margin-bottom: 3rem;
     }
 
-    /* Кнопки удобно нажимать пальцем */
+    
     .login-actions {
         flex-direction: column;
         width: 100%;
@@ -291,7 +295,7 @@ body {
         font-size: 2.4rem;
     }
 
-    /* Карточки перестраиваются в 1 столбик */
+    
     .cards {
         grid-template-columns: 1fr;
         gap: 1.4rem;
@@ -300,7 +304,7 @@ body {
     .card {
         padding: 1.8rem;
         border-radius: 1.6rem;
-        text-align: left; /* Текст в карточках аккуратно слева */
+        text-align: left; 
     }
 
     .card-icon {
@@ -320,4 +324,10 @@ body {
     .card-text p {
         font-size: 1.3rem;
     }
+}
+
+
+.btn-planner {
+    width: auto;
+    padding: 0 25px;
 }

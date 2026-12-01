@@ -1,6 +1,7 @@
+﻿import './header.js';
 import { confirmDelete } from './confirmModal';
 
-document.addEventListener('DOMContentLoaded', () => {
+function init() {
     const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
     const filesList = document.getElementById('filesList');
     const fileInput = document.getElementById('file-upload');
@@ -14,6 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const uploadUrl = filesList.dataset.uploadUrl;
     const downloadIcon = filesList.dataset.downloadIcon;
+    const editIcon = filesList.dataset.editIcon || '/media/edit.svg';
     const deleteIcon = filesList.dataset.deleteIcon;
     const fileIcon = filesList.dataset.fileIcon;
     const currentPage = Number(filesList.dataset.currentPage || 1);
@@ -96,6 +98,16 @@ document.addEventListener('DOMContentLoaded', () => {
         const buttons = document.createElement('div');
         buttons.className = 'private-fiels-buttons';
 
+        const editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.className = 'private-fiels-edit';
+        editBtn.dataset.renameUrl = file.rename_url;
+        editBtn.title = 'Переименовать';
+        const editImg = document.createElement('img');
+        editImg.src = editIcon;
+        editImg.alt = 'Переименовать';
+        editBtn.appendChild(editImg);
+
         const downloadLink = document.createElement('a');
         downloadLink.href = file.download_url;
         downloadLink.className = 'private-fiels-download';
@@ -115,7 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
         delImg.alt = 'Удалить';
         deleteBtn.appendChild(delImg);
 
-        buttons.append(downloadLink, deleteBtn);
+        buttons.append(editBtn, downloadLink, deleteBtn);
         inner.append(iconWrap, meta, buttons);
         row.appendChild(inner);
 
@@ -222,6 +234,91 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     filesList.addEventListener('click', async (event) => {
+        const editBtn = event.target.closest('.private-fiels-edit');
+        if (editBtn) {
+            const row = editBtn.closest('.file-row');
+            const nameEl = row?.querySelector('.private-fiels-name');
+            const renameUrl = editBtn.dataset.renameUrl;
+            if (!row || !nameEl || !renameUrl || row.querySelector('.file-rename-box')) return;
+
+            const oldName = row.dataset.fileName || nameEl.textContent.trim();
+            nameEl.hidden = true;
+            editBtn.hidden = true;
+
+            const box = document.createElement('div');
+            box.className = 'file-rename-box';
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'file-rename-input';
+            input.value = oldName;
+            input.maxLength = 255;
+
+            const saveBtn = document.createElement('button');
+            saveBtn.type = 'button';
+            saveBtn.className = 'file-rename-save';
+            saveBtn.textContent = 'Ок';
+
+            const cancelBtn = document.createElement('button');
+            cancelBtn.type = 'button';
+            cancelBtn.className = 'file-rename-cancel';
+            cancelBtn.textContent = 'Отмена';
+
+            box.append(input, saveBtn, cancelBtn);
+            nameEl.parentNode.insertBefore(box, nameEl);
+            input.focus();
+            input.select();
+
+            function closeRename() {
+                box.remove();
+                nameEl.hidden = false;
+                editBtn.hidden = false;
+            }
+
+            async function submitRename() {
+                const newName = input.value.trim();
+                if (!newName || newName === oldName) {
+                    closeRename();
+                    return;
+                }
+                saveBtn.disabled = true;
+                try {
+                    const res = await fetch(renameUrl, {
+                        method: 'PATCH',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRF-TOKEN': csrfToken,
+                            'Accept': 'application/json',
+                        },
+                        body: JSON.stringify({ original_name: newName }),
+                    });
+                    const data = await res.json();
+                    if (!res.ok) {
+                        throw new Error(data?.errors?.original_name?.[0] || 'Не удалось переименовать файл.');
+                    }
+                    row.dataset.fileName = data.original_name;
+                    nameEl.textContent = data.original_name;
+                    nameEl.title = data.original_name;
+                    closeRename();
+                    setStatus('Название обновлено', 'success');
+                } catch (err) {
+                    saveBtn.disabled = false;
+                    setStatus(err.message || 'Ошибка переименования', 'error');
+                }
+            }
+
+            cancelBtn.addEventListener('click', closeRename);
+            saveBtn.addEventListener('click', submitRename);
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    submitRename();
+                } else if (e.key === 'Escape') {
+                    closeRename();
+                }
+            });
+            return;
+        }
+
         const deleteBtn = event.target.closest('.private-fiels-delete');
         if (!deleteBtn) return;
 
@@ -269,4 +366,6 @@ document.addEventListener('DOMContentLoaded', () => {
             setStatus(err.message || 'Не удалось удалить файл.', 'error');
         }
     });
-});
+}
+
+init();

@@ -33,8 +33,10 @@ export default defineConfig({
                 'resources/js/calendar.js',
                 'resources/js/calendarOneDay.js',
                 'resources/js/welcome.js',
+                'resources/js/shedule.js',
+                'resources/js/login.js',
             ],
-            refresh: true, // горячая перезагрузка браузера
+            refresh: true,
         }),
     ],
 });

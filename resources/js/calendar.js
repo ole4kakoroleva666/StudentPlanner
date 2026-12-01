@@ -1,4 +1,5 @@
-document.addEventListener('DOMContentLoaded', function () {
+﻿import './header.js';
+function init() {
     const calendarGrid = document.querySelector('#calendarGrid');
     const calMonthSelect = document.querySelector('#calMonthSelect');
     const calYearSelect = document.querySelector('#calYearSelect');
@@ -12,13 +13,11 @@ document.addEventListener('DOMContentLoaded', function () {
         'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'
     ];
 
-    // Инициализация даты: если пришли с главной по ?date=YYYY-MM-DD — берем её
     const urlParams = new URLSearchParams(window.location.search);
     const dateParam = urlParams.get('date');
     let displayDate = dateParam ? new Date(dateParam) : new Date();
     if (isNaN(displayDate.getTime())) displayDate = new Date();
 
-    // Заполняем месяцы в <select>
     monthNames.forEach((name, index) => {
         const option = document.createElement('option');
         option.value = index;
@@ -26,7 +25,6 @@ document.addEventListener('DOMContentLoaded', function () {
         calMonthSelect.appendChild(option);
     });
 
-    // Заполняем года (±10 лет от текущего года)
     const currentYear = new Date().getFullYear();
     const startYear = currentYear - 10;
     const endYear = currentYear + 10;
@@ -50,9 +48,6 @@ document.addEventListener('DOMContentLoaded', function () {
         return null;
     }
 
-    // ========================================================
-    // ФУНКЦИЯ ПОЛУЧЕНИЯ СОБЫТИЙ (РЕАЛЬНЫЕ ДАННЫЕ ПО ДНЯМ ИЗ БД)
-    // ========================================================
     async function fetchCalendarEvents(year, month) {
         try {
             const res = await fetch(`/calendar/events?year=${year}&month=${month + 1}`, {
@@ -65,14 +60,10 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    // ========================================================
-    // ОТРИСОВКА КАЛЕНДАРЯ
-    // ========================================================
     async function renderCalendar() {
         const year = displayDate.getFullYear();
         const month = displayDate.getMonth();
 
-        // Синхронизация select
         if (!calYearSelect.querySelector(`option[value="${year}"]`)) {
             const opt = document.createElement('option');
             opt.value = year;
@@ -83,7 +74,6 @@ document.addEventListener('DOMContentLoaded', function () {
         calMonthSelect.value = month;
         calYearSelect.value = year;
 
-        // Запрашиваем события на месяц
         const events = await fetchCalendarEvents(year, month);
 
         calendarGrid.innerHTML = '';
@@ -92,20 +82,18 @@ document.addEventListener('DOMContentLoaded', function () {
         const daysInMonth = new Date(year, month + 1, 0).getDate();
         const prevMonthLastDay = new Date(year, month, 0).getDate();
 
-        // Понедельник = 0
         const shift = (firstDayIndex === 0) ? 6 : firstDayIndex - 1;
 
         const now = new Date();
         const isCurrentMonth = (now.getFullYear() === year && now.getMonth() === month);
         const todayDate = now.getDate();
 
-        // 1. Хвост предыдущего месяца
         for (let i = shift; i > 0; i--) {
             const dayNum = prevMonthLastDay - i + 1;
             const dayDiv = document.createElement('div');
             dayDiv.className = 'day prev-month';
             dayDiv.innerHTML = `<span class="day-number">${dayNum < 10 ? '0' + dayNum : dayNum}</span>`;
-            
+
             const prevDate = new Date(year, month - 1, dayNum);
             const pMonth = String(prevDate.getMonth() + 1).padStart(2, '0');
             const pDay = String(dayNum).padStart(2, '0');
@@ -119,7 +107,6 @@ document.addEventListener('DOMContentLoaded', function () {
             calendarGrid.appendChild(dayDiv);
         }
 
-        // 2. Дни текущего месяца
         for (let day = 1; day <= daysInMonth; day++) {
             const dayDiv = document.createElement('div');
             dayDiv.className = 'day';
@@ -132,10 +119,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 dayDiv.classList.add('day-today');
             }
 
-            // HTML для числа
             let dayHtml = `<span class="day-number">${formattedDay}</span>`;
 
-            // Проверяем, есть ли события на эту дату
             const dayEvent = events[fullDateStr];
             if (dayEvent && (dayEvent.lessons > 0 || dayEvent.homework > 0)) {
                 dayHtml += `
@@ -154,7 +139,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
             dayDiv.innerHTML = dayHtml;
 
-            // Клик по дню — переход на просмотр расписания дня
             dayDiv.addEventListener('click', function () {
                 window.location.href = `/calendarOneDay?date=${fullDateStr}`;
             });
@@ -162,7 +146,6 @@ document.addEventListener('DOMContentLoaded', function () {
             calendarGrid.appendChild(dayDiv);
         }
 
-        // 3. Хвост следующего месяца (до 42 ячеек)
         const totalRendered = shift + daysInMonth;
         const remainingDays = 42 - totalRendered;
         for (let nextDay = 1; nextDay <= remainingDays; nextDay++) {
@@ -185,7 +168,6 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    // Слушатели событий
     calMonthSelect.addEventListener('change', function () {
         displayDate.setMonth(parseInt(this.value, 10));
         renderCalendar();
@@ -211,4 +193,6 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     renderCalendar();
-});
+}
+
+init();

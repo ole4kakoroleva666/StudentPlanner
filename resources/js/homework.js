@@ -1,6 +1,7 @@
+﻿import './header.js';
 import { confirmDelete } from './confirmModal';
 
-document.addEventListener('DOMContentLoaded', function () {
+function init() {
     const SORT_KEY = 'studentplanner_hw_sort';
 
     const homeworkList = document.querySelector('#homeworkList');
@@ -156,7 +157,7 @@ document.addEventListener('DOMContentLoaded', function () {
             allHomeworks = allHomeworks.filter((item) => item.id !== id);
             renderHomework();
         } catch {
-            // ignore
+
         }
     });
 
@@ -177,4 +178,6 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     renderHomework();
-});
+}
+
+init();

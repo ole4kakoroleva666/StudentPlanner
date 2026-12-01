@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 
 <head>
@@ -8,8 +8,7 @@
     <title>Вход – SP</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset('media/favicon.svg') }}">
 
-    <!-- Подключение стилей через Vite -->
-    @vite(['resources/css/login.css'])
+    @vite(['resources/css/login.css', 'resources/js/login.js'])
 </head>
 
 <body>
@@ -18,34 +17,29 @@
             <div class="login">
                 <h1>Войти</h1>
 
-                <!-- Форма с методом POST и CSRF-токеном -->
                 <form method="POST" action="/login">
                     @csrf
-                    
-                    <!-- Поле email/username -->
+
                     <div class="login-input">
                         <input type="text" name="login" placeholder="Адрес электронной почты/Имя пользователя" value="{{ old('login') }}" required>
-                        <!-- Отображение ошибки валидации -->
+
                         @error('login')
                             <span class="error-message">{{ $message }}</span>
                         @enderror
                     </div>
 
-                    <!-- Поле пароль -->
                     <div class="login-input last-input">
                         <input type="password" name="password" placeholder="Пароль" required>
-                        <!-- Отображение ошибки валидации -->
+
                         @error('password')
                             <span class="error-message">{{ $message }}</span>
                         @enderror
                     </div>
 
-                    <!-- Ссылка "Забыли пароль?" -->
                     <div class="login-forgot">
                         <a href="/forgot-password" id="openForgotModal">Забыли пароль?</a>
                     </div>
 
-                    <!-- Кнопки действий -->
                     <div class="login-actions">
                         <button type="submit" class="login-btn">Войти</button>
                         <div class="register-link">
@@ -60,7 +54,6 @@
                     </div>
                 @endif
 
-                <!-- Отображение общих ошибок -->
                 @if(session('error'))
                     <div class="alert-error">
                         {{ session('error') }}
@@ -69,7 +62,6 @@
             </div>
         </div>
 
-        <!-- Поп-ап восстановления пароля -->
         <div class="forgot-backdrop" id="forgotModalBackdrop" hidden>
             <div class="forgot-modal" role="dialog" aria-modal="true" aria-labelledby="forgotModalTitle">
                 <div class="forgot-modal-head">
@@ -89,84 +81,6 @@
             </div>
         </div>
     </main>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const openBtn = document.getElementById('openForgotModal');
-            const backdrop = document.getElementById('forgotModalBackdrop');
-            const closeBtn = document.getElementById('forgotModalClose');
-            const cancelBtn = document.getElementById('forgotCancelBtn');
-            const form = document.getElementById('forgotPasswordForm');
-            const emailInput = document.getElementById('forgotEmailInput');
-            const errorEl = document.getElementById('forgotError');
-            const successEl = document.getElementById('forgotSuccess');
-            const submitBtn = document.getElementById('forgotSubmitBtn');
-            const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
-
-            function openModal(e) {
-                e.preventDefault();
-                errorEl.textContent = '';
-                successEl.hidden = true;
-                successEl.innerHTML = '';
-                backdrop.hidden = false;
-                emailInput.focus();
-            }
-
-            function closeModal() {
-                backdrop.hidden = true;
-            }
-
-            openBtn?.addEventListener('click', openModal);
-            closeBtn?.addEventListener('click', closeModal);
-            cancelBtn?.addEventListener('click', closeModal);
-            backdrop?.addEventListener('click', (e) => {
-                if (e.target === backdrop) closeModal();
-            });
-
-            form?.addEventListener('submit', async (e) => {
-                e.preventDefault();
-                errorEl.textContent = '';
-                successEl.hidden = true;
-                successEl.innerHTML = '';
-                submitBtn.disabled = true;
-
-                try {
-                    const res = await fetch('/forgot-password', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'X-CSRF-TOKEN': csrfToken,
-                            'Accept': 'application/json',
-                        },
-                        body: JSON.stringify({ email: emailInput.value.trim() }),
-                    });
-                    const data = await res.json();
-
-                    if (!res.ok) {
-                        errorEl.textContent = data?.errors?.email?.[0] || data?.message || 'Ошибка запроса';
-                        return;
-                    }
-
-                    successEl.hidden = false;
-                    const msgP = document.createElement('p');
-                    msgP.textContent = data.message || 'Готово!';
-                    successEl.appendChild(msgP);
-
-                    if (data.reset_url) {
-                        const link = document.createElement('a');
-                        link.href = data.reset_url;
-                        link.className = 'forgot-reset-link';
-                        link.textContent = 'Перейти к смене пароля →';
-                        successEl.appendChild(link);
-                    }
-                } catch {
-                    errorEl.textContent = 'Ошибка соединения с сервером';
-                } finally {
-                    submitBtn.disabled = false;
-                }
-            });
-        });
-    </script>
 </body>
 
 </html>
