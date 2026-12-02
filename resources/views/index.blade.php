@@ -152,16 +152,45 @@
                         </div>
 
                         <div class="card-body">
-                            <div class="card-body-input">
-                                <input type="text" id="hwInput" placeholder="Добавить домашнее задание...">
+                            <div id="hwListView" class="hw-list-view">
+                                <div class="card-body-input">
+                                    <input type="text" id="hwInput" readonly placeholder="Добавить домашнее задание...">
+                                </div>
+
+                                <div class="card-body-tasks"
+                                     id="hwContainer"
+                                     data-homeworks='@json($homeworksData ?? [])'
+                                     data-store-url="{{ route('homework.store') }}">
+                                    <p class="empty-state">Домашних заданий пока нет</p>
+                                </div>
                             </div>
 
-                            <div class="card-body-tasks"
-                                 id="hwContainer"
-                                 data-homeworks='@json($homeworksData ?? [])'
-                                 data-store-url="{{ route('homework.store') }}">
-                                <p class="empty-state">Домашних заданий пока нет</p>
-                            </div>
+                            <form id="hwInlineForm" class="hw-inline-form" hidden>
+                                <input type="text" id="hwSubjectInput" class="hw-inline-input" placeholder="Предмет" maxlength="120" required>
+                                <textarea id="hwDescInput" class="hw-inline-textarea" placeholder="Дз" maxlength="2000" required></textarea>
+                                <p id="hwInlineError" class="hw-inline-error" hidden></p>
+
+                                <div class="hw-inline-footer">
+                                    <div class="hw-inline-deadline-wrap">
+                                        <button type="button" id="hwDeadlineBtn" class="hw-inline-deadline-btn">
+                                            <span id="hwDeadlineDisplay">Срок сдачи</span>
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                                            </svg>
+                                        </button>
+                                        <button type="button" id="hwDeadlineClearBtn" class="hw-inline-deadline-clear" title="Очистить дату" hidden>&times;</button>
+                                        <input type="date" id="hwDeadlineInput" class="hw-inline-date-native" tabindex="-1" aria-hidden="true">
+                                    </div>
+
+                                    <div class="hw-inline-actions">
+                                        <button type="button" id="hwCancelBtn" class="hw-inline-cancel-btn">Отмена</button>
+                                        <button type="submit" id="hwSubmitBtn" class="hw-inline-submit-btn">Добавить</button>
+                                    </div>
+                                </div>
+                            </form>
                         </div>
                     </div>
 
@@ -199,20 +228,35 @@
                         </div>
 
                         <div class="card-body">
-                            <div class="card-body-input">
-                                <input type="text" id="noteInput" placeholder="Заметка...">
+                            <div id="noteListView" class="hw-list-view">
+                                <div class="card-body-input">
+                                    <input type="text" id="noteInput" readonly placeholder="Заметка...">
+                                </div>
+
+                                <div class="card-body-notes" id="notesContainer">
+                                    @forelse($notes ?? [] as $note)
+                                        <a href="/notes" class="card-body-notes-note">
+                                            <h3>{{ $note->title ?: 'Без названия' }}</h3>
+                                            <p>{{ Str::limit(trim(strip_tags($note->content)), 70, '...') ?: 'Пустая заметка' }}</p>
+                                        </a>
+                                    @empty
+                                        <p class="empty-state">Заметок пока нет</p>
+                                    @endforelse
+                                </div>
                             </div>
 
-                            <div class="card-body-notes" id="notesContainer">
-                                @forelse($notes ?? [] as $note)
-                                    <a href="/notes" class="card-body-notes-note">
-                                        <h3>{{ $note->title ?: 'Без названия' }}</h3>
-                                        <p>{{ Str::limit(trim(strip_tags($note->content)), 70, '...') ?: 'Пустая заметка' }}</p>
-                                    </a>
-                                @empty
-                                    <p class="empty-state">Заметок пока нет</p>
-                                @endforelse
-                            </div>
+                            <form id="noteInlineForm" class="hw-inline-form" hidden>
+                                <input type="text" id="noteTitleInput" class="hw-inline-input" placeholder="Название" maxlength="255">
+                                <textarea id="noteContentInput" class="hw-inline-textarea" placeholder="Заметка..." maxlength="65535"></textarea>
+                                <p id="noteInlineError" class="hw-inline-error" hidden></p>
+
+                                <div class="hw-inline-footer">
+                                    <div class="hw-inline-actions">
+                                        <button type="button" id="noteCancelBtn" class="hw-inline-cancel-btn">Отмена</button>
+                                        <button type="submit" id="noteSubmitBtn" class="hw-inline-submit-btn">Добавить</button>
+                                    </div>
+                                </div>
+                            </form>
                         </div>
                     </div>
 

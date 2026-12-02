@@ -140,23 +140,121 @@ if (hwContainer) {
     renderMainHomework();
 }
 
-// Быстрое добавление ДЗ с главной страницы через Enter (в БД)
-if (hwInput && hwContainer) {
-    hwInput.addEventListener('keydown', async function (e) {
-        if (e.key !== 'Enter') return;
-        const fullText = hwInput.value.trim();
-        if (fullText === '') return;
+// Открытие/работа встроенной формы добавления ДЗ на главной странице
+const hwListView = document.querySelector('#hwListView');
+const hwInlineForm = document.querySelector('#hwInlineForm');
+const hwSubjectInput = document.querySelector('#hwSubjectInput');
+const hwDescInput = document.querySelector('#hwDescInput');
+const hwInlineError = document.querySelector('#hwInlineError');
+const hwDeadlineBtn = document.querySelector('#hwDeadlineBtn');
+const hwDeadlineDisplay = document.querySelector('#hwDeadlineDisplay');
+const hwDeadlineClearBtn = document.querySelector('#hwDeadlineClearBtn');
+const hwDeadlineInput = document.querySelector('#hwDeadlineInput');
+const hwCancelBtn = document.querySelector('#hwCancelBtn');
+const hwSubmitBtn = document.querySelector('#hwSubmitBtn');
 
-        let subject = 'Задание';
-        let text = fullText;
-        if (fullText.includes(':')) {
-            const parts = fullText.split(':');
-            subject = parts[0].trim() || 'Задание';
-            text = parts.slice(1).join(':').trim() || fullText;
+function resetHwDeadline() {
+    if (hwDeadlineInput) hwDeadlineInput.value = '';
+    if (hwDeadlineDisplay) hwDeadlineDisplay.textContent = 'Срок сдачи';
+    if (hwDeadlineBtn) hwDeadlineBtn.classList.remove('has-date');
+    if (hwDeadlineClearBtn) hwDeadlineClearBtn.hidden = true;
+}
+
+function openHwInlineForm() {
+    if (!hwListView || !hwInlineForm) return;
+    hwListView.hidden = true;
+    hwInlineForm.hidden = false;
+    if (hwInlineError) {
+        hwInlineError.hidden = true;
+        hwInlineError.textContent = '';
+    }
+    hwSubjectInput?.focus();
+}
+
+function closeHwInlineForm() {
+    if (!hwListView || !hwInlineForm) return;
+    hwInlineForm.hidden = true;
+    hwListView.hidden = false;
+    if (hwSubjectInput) hwSubjectInput.value = '';
+    if (hwDescInput) hwDescInput.value = '';
+    if (hwInlineError) {
+        hwInlineError.hidden = true;
+        hwInlineError.textContent = '';
+    }
+    resetHwDeadline();
+}
+
+if (hwInput && hwInlineForm) {
+    hwInput.addEventListener('click', openHwInlineForm);
+    hwInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openHwInlineForm();
+        }
+    });
+}
+
+if (hwCancelBtn) {
+    hwCancelBtn.addEventListener('click', closeHwInlineForm);
+}
+
+if (hwDeadlineBtn && hwDeadlineInput) {
+    hwDeadlineBtn.addEventListener('click', () => {
+        if (typeof hwDeadlineInput.showPicker === 'function') {
+            hwDeadlineInput.showPicker();
+        } else {
+            hwDeadlineInput.focus();
+            hwDeadlineInput.click();
+        }
+    });
+
+    hwDeadlineInput.addEventListener('change', () => {
+        if (hwDeadlineInput.value) {
+            const parts = hwDeadlineInput.value.split('-');
+            if (parts.length === 3) {
+                hwDeadlineDisplay.textContent = `до ${parts[2]}.${parts[1]}.${parts[0].slice(-2)}`;
+                hwDeadlineBtn.classList.add('has-date');
+                if (hwDeadlineClearBtn) hwDeadlineClearBtn.hidden = false;
+            }
+        } else {
+            resetHwDeadline();
+        }
+    });
+}
+
+if (hwDeadlineClearBtn) {
+    hwDeadlineClearBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        resetHwDeadline();
+    });
+}
+
+if (hwInlineForm && hwContainer) {
+    hwInlineForm.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closeHwInlineForm();
+        }
+    });
+
+    hwInlineForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const subject = hwSubjectInput ? hwSubjectInput.value.trim() : '';
+        const description = hwDescInput ? hwDescInput.value.trim() : '';
+        const deadline = hwDeadlineInput ? hwDeadlineInput.value : '';
+
+        if (!subject || !description) {
+            if (hwInlineError) {
+                hwInlineError.textContent = 'Заполните предмет и описание задания.';
+                hwInlineError.hidden = false;
+            }
+            return;
         }
 
+        if (hwInlineError) hwInlineError.hidden = true;
+        if (hwSubmitBtn) hwSubmitBtn.disabled = true;
+
         const storeUrl = hwContainer.dataset.storeUrl || '/homework';
-        hwInput.value = '';
 
         try {
             const res = await fetch(storeUrl, {
@@ -168,17 +266,38 @@ if (hwInput && hwContainer) {
                 },
                 body: JSON.stringify({
                     subject,
-                    description: text,
+                    description,
+                    deadline: deadline || null,
                 }),
             });
-            if (!res.ok) return;
+
             const data = await res.json();
+            if (!res.ok) {
+                const msg =
+                    data?.errors?.subject?.[0] ||
+                    data?.errors?.description?.[0] ||
+                    data?.errors?.deadline?.[0] ||
+                    data?.message ||
+                    'Не удалось сохранить домашнее задание.';
+                if (hwInlineError) {
+                    hwInlineError.textContent = msg;
+                    hwInlineError.hidden = false;
+                }
+                return;
+            }
+
             if (data.homework) {
                 homeHomeworks.unshift(data.homework);
                 renderMainHomework();
             }
+            closeHwInlineForm();
         } catch {
-            // ignore
+            if (hwInlineError) {
+                hwInlineError.textContent = 'Ошибка соединения с сервером.';
+                hwInlineError.hidden = false;
+            }
+        } finally {
+            if (hwSubmitBtn) hwSubmitBtn.disabled = false;
         }
     });
 }
@@ -291,54 +410,124 @@ if (prevDayBtn && nextDayBtn && currentDayText && homeScheduleList) {
 // ==========================================
 const noteInput = document.querySelector('#noteInput');
 const notesContainer = document.querySelector('#notesContainer');
+const noteListView = document.querySelector('#noteListView');
+const noteInlineForm = document.querySelector('#noteInlineForm');
+const noteTitleInput = document.querySelector('#noteTitleInput');
+const noteContentInput = document.querySelector('#noteContentInput');
+const noteInlineError = document.querySelector('#noteInlineError');
+const noteCancelBtn = document.querySelector('#noteCancelBtn');
+const noteSubmitBtn = document.querySelector('#noteSubmitBtn');
 
-if (noteInput && notesContainer) {
-    noteInput.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter') {
-            const text = noteInput.value.trim();
-            if (text === '') return;
+function openNoteInlineForm() {
+    if (!noteListView || !noteInlineForm) return;
+    noteListView.hidden = true;
+    noteInlineForm.hidden = false;
+    if (noteInlineError) {
+        noteInlineError.hidden = true;
+        noteInlineError.textContent = '';
+    }
+    noteTitleInput?.focus();
+}
 
-            fetch('/notes', {
+function closeNoteInlineForm() {
+    if (!noteListView || !noteInlineForm) return;
+    noteInlineForm.hidden = true;
+    noteListView.hidden = false;
+    if (noteTitleInput) noteTitleInput.value = '';
+    if (noteContentInput) noteContentInput.value = '';
+    if (noteInlineError) {
+        noteInlineError.hidden = true;
+        noteInlineError.textContent = '';
+    }
+}
+
+if (noteInput && noteInlineForm) {
+    noteInput.addEventListener('click', openNoteInlineForm);
+    noteInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openNoteInlineForm();
+        }
+    });
+}
+
+if (noteCancelBtn) {
+    noteCancelBtn.addEventListener('click', closeNoteInlineForm);
+}
+
+if (noteInlineForm && notesContainer) {
+    noteInlineForm.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closeNoteInlineForm();
+        }
+    });
+
+    noteInlineForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const title = noteTitleInput ? noteTitleInput.value.trim() : '';
+        const content = noteContentInput ? noteContentInput.value.trim() : '';
+
+        if (!title && !content) {
+            if (noteInlineError) {
+                noteInlineError.textContent = 'Введите название или текст заметки.';
+                noteInlineError.hidden = false;
+            }
+            return;
+        }
+
+        if (noteInlineError) noteInlineError.hidden = true;
+        if (noteSubmitBtn) noteSubmitBtn.disabled = true;
+
+        try {
+            const response = await fetch('/notes', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                     'X-CSRF-TOKEN': csrfToken,
-                    'Accept': 'application/json'
+                    'Accept': 'application/json',
                 },
-                body: JSON.stringify({
-                    title: text
-                })
-            })
-            .then(response => {
-                if (!response.ok) throw new Error('Ошибка сохранения заметки');
-                return response.json();
-            })
-            .then(data => {
-                if (data.success && data.note) {
-                    hideEmptyState(notesContainer);
-
-                    const note = data.note;
-                    const noteLink = document.createElement('a');
-                    noteLink.href = '/notes';
-                    noteLink.className = 'card-body-notes-note';
-
-                    const titleText = note.title || 'Без названия';
-                    const tmpDiv = document.createElement('div');
-                    tmpDiv.innerHTML = note.content || '';
-                    const plain = (tmpDiv.textContent || tmpDiv.innerText || '').trim() || 'Пустая заметка';
-
-                    noteLink.innerHTML = `
-                        <h3>${escapeHtml(titleText)}</h3>
-                        <p>${escapeHtml(plain.length > 70 ? plain.substring(0, 70) + '...' : plain)}</p>
-                    `;
-
-                    notesContainer.prepend(noteLink);
-                    noteInput.value = '';
-                }
-            })
-            .catch(err => {
-                console.error('Ошибка сохранения заметки:', err);
+                body: JSON.stringify({ title, content }),
             });
+
+            const data = await response.json();
+            if (!response.ok) {
+                if (noteInlineError) {
+                    noteInlineError.textContent = data?.message || 'Ошибка сохранения заметки.';
+                    noteInlineError.hidden = false;
+                }
+                return;
+            }
+
+            if (data.success && data.note) {
+                hideEmptyState(notesContainer);
+
+                const note = data.note;
+                const noteLink = document.createElement('a');
+                noteLink.href = '/notes';
+                noteLink.className = 'card-body-notes-note';
+
+                const titleText = note.title || 'Без названия';
+                const tmpDiv = document.createElement('div');
+                tmpDiv.innerHTML = note.content || '';
+                const plain = (tmpDiv.textContent || tmpDiv.innerText || '').trim() || 'Пустая заметка';
+
+                noteLink.innerHTML = `
+                    <h3>${escapeHtml(titleText)}</h3>
+                    <p>${escapeHtml(plain.length > 70 ? plain.substring(0, 70) + '...' : plain)}</p>
+                `;
+
+                notesContainer.prepend(noteLink);
+                closeNoteInlineForm();
+            }
+        } catch (err) {
+            console.error('Ошибка сохранения заметки:', err);
+            if (noteInlineError) {
+                noteInlineError.textContent = 'Ошибка соединения с сервером.';
+                noteInlineError.hidden = false;
+            }
+        } finally {
+            if (noteSubmitBtn) noteSubmitBtn.disabled = false;
         }
     });
 }
