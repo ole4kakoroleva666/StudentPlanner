@@ -8,7 +8,7 @@
     <title>Вход – SP</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset('media/favicon.svg') }}">
 
-    @vite(['resources/css/login.css', 'resources/js/login.js'])
+    @vite(['resources/css/login.css'])
 </head>
 
 <body>
@@ -36,10 +36,6 @@
                         @enderror
                     </div>
 
-                    <div class="login-forgot">
-                        <a href="/forgot-password" id="openForgotModal">Забыли пароль?</a>
-                    </div>
-
                     <div class="login-actions">
                         <button type="submit" class="login-btn">Войти</button>
                         <div class="register-link">
@@ -62,24 +58,6 @@
             </div>
         </div>
 
-        <div class="forgot-backdrop" id="forgotModalBackdrop" hidden>
-            <div class="forgot-modal" role="dialog" aria-modal="true" aria-labelledby="forgotModalTitle">
-                <div class="forgot-modal-head">
-                    <h2 id="forgotModalTitle">Восстановление пароля</h2>
-                    <button type="button" class="forgot-modal-close" id="forgotModalClose" aria-label="Закрыть">×</button>
-                </div>
-                <form id="forgotPasswordForm" class="forgot-modal-body">
-                    <p class="forgot-desc">Укажите email, привязанный к вашему аккаунту, и мы подготовим ссылку для смены пароля.</p>
-                    <input type="email" id="forgotEmailInput" class="forgot-input" placeholder="Ваш email" required>
-                    <p class="forgot-error" id="forgotError"></p>
-                    <div class="forgot-success" id="forgotSuccess" hidden></div>
-                    <div class="forgot-actions">
-                        <button type="button" class="forgot-btn-cancel" id="forgotCancelBtn">Отмена</button>
-                        <button type="submit" class="forgot-btn-submit" id="forgotSubmitBtn">Сбросить пароль</button>
-                    </div>
-                </form>
-            </div>
-        </div>
     </main>
 </body>
 

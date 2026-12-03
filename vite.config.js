@@ -34,7 +34,6 @@ export default defineConfig({
                 'resources/js/calendarOneDay.js',
                 'resources/js/welcome.js',
                 'resources/js/shedule.js',
-                'resources/js/login.js',
             ],
             refresh: true,
         }),
