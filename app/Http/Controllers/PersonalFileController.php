@@ -63,11 +63,14 @@ class PersonalFileController extends Controller
             abort(403, 'Доступ запрещён');
         }
 
-        if (!Storage::disk('local')->exists($file->stored_path)) {
+        /** @var \Illuminate\Filesystem\FilesystemAdapter $disk */
+        $disk = Storage::disk('local');
+
+        if (!$disk->exists($file->stored_path)) {
             abort(404, 'Файл не найден');
         }
 
-        return Storage::disk('local')->download($file->stored_path, $file->original_name);
+        return $disk->download($file->stored_path, $file->original_name);
     }
 
     

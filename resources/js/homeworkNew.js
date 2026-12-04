@@ -42,7 +42,6 @@ function init() {
 
     const suggestionBox = document.createElement('div');
     suggestionBox.className = 'subject-suggestions';
-    subjectInput.parentNode.style.position = 'relative';
     subjectInput.parentNode.appendChild(suggestionBox);
 
     subjectInput.addEventListener('input', function () {
@@ -50,7 +49,7 @@ function init() {
         const matches = loadSubjects().filter((s) => s.toLowerCase().startsWith(query) && query.length > 0);
 
         if (matches.length === 0) {
-            suggestionBox.style.display = 'none';
+            suggestionBox.classList.remove('is-visible');
             return;
         }
 
@@ -61,17 +60,17 @@ function init() {
             item.textContent = subject;
             item.addEventListener('click', () => {
                 subjectInput.value = subject;
-                suggestionBox.style.display = 'none';
+                suggestionBox.classList.remove('is-visible');
                 textInput.focus();
             });
             suggestionBox.appendChild(item);
         });
-        suggestionBox.style.display = 'block';
+        suggestionBox.classList.add('is-visible');
     });
 
     document.addEventListener('click', (e) => {
         if (!subjectInput.contains(e.target) && !suggestionBox.contains(e.target)) {
-            suggestionBox.style.display = 'none';
+            suggestionBox.classList.remove('is-visible');
         }
     });
 
@@ -137,13 +136,13 @@ function init() {
         err.className = 'field-error';
         err.textContent = message;
         input.parentNode.appendChild(err);
-        input.style.borderColor = '#EB5757';
+        input.classList.add('is-invalid');
     }
 
     function clearError(input) {
         const err = input.parentNode.querySelector('.field-error');
         if (err) err.remove();
-        input.style.borderColor = '';
+        input.classList.remove('is-invalid');
     }
 
     function isValidDate(str) {

@@ -435,7 +435,7 @@ function openNoteModal(card) {
     const attachmentName = card.dataset.attachmentName || '';
 
     modalViewTitle.textContent = title || 'Без названия';
-    modalViewBody.innerHTML = content || '<span style="color:#9AA0C3">Пустая заметка</span>';
+    modalViewBody.innerHTML = content || '<span class="note-empty">Пустая заметка</span>';
     modalViewPinBtn.classList.toggle('pinned', isPinned);
 
     if (attachmentUrl && attachmentName) {

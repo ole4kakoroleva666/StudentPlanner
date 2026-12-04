@@ -1,18 +1,14 @@
-﻿<!DOCTYPE html>
-<html lang="ru">
+@extends('main')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Вход – SP</title>
-    <link rel="icon" type="image/svg+xml" href="{{ asset('media/favicon.svg') }}">
 
-    @vite(['resources/css/login.css'])
-</head>
+@section('assets')
+@vite(['resources/css/login.css'])
+@endsection
 
-<body>
-    <main>
+@section('hideChrome', 'yes')
+
+@section('content')
+<main>
         <div class="container-login">
             <div class="login">
                 <h1>Войти</h1>
@@ -59,6 +55,4 @@
         </div>
 
     </main>
-</body>
-
-</html>
+@endsection

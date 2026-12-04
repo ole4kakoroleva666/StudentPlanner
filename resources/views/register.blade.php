@@ -1,18 +1,14 @@
+@extends('main')
 
-<!DOCTYPE html>
-<html lang="ru">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Регистрация – SP</title>
-    <link rel="icon" type="image/svg+xml" href="{{ asset('media/favicon.svg') }}">
+@section('assets')
+@vite(['resources/css/register.css'])
+@endsection
 
-    @vite(['resources/css/register.css'])
-</head>
+@section('hideChrome', 'yes')
 
-<body>
-    <main>
+@section('content')
+<main>
         <div class="container-register">
             <div class="register">
                 <h1>Регистрация</h1>
@@ -37,7 +33,7 @@
                     </div>
 
                     <div class="register-input">
-                        <input type="password" name="password" placeholder="Пароль" required minlength="6">
+                        <input type="password" name="password" placeholder="Пароль (6+ символов, буквы и цифры)" required minlength="6">
                         @error('password')
                             <span class="error-message">{{ $message }}</span>
                         @enderror
@@ -72,6 +68,4 @@
             </div>
         </div>
     </main>
-</body>
-
-</html>
+@endsection

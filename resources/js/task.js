@@ -34,7 +34,7 @@ function hideEmptyState() {
 function showEmptyStateIfNeeded() {
     if (!tasksContainer) return;
     const visibleTasks = Array.from(tasksContainer.querySelectorAll('.task-item')).filter(
-        el => el.style.display !== 'none'
+        el => !el.classList.contains('hidden')
     );
     let empty = document.querySelector('#emptyState');
 
@@ -84,15 +84,8 @@ function applyFilter(filter) {
 
     tasks.forEach(task => {
         const status = task.dataset.status;
-        if (filter === 'all') {
-            task.style.display = 'flex';
-        } else if (filter === 'todo') {
-            task.style.display = (status === 'todo') ? 'flex' : 'none';
-        } else if (filter === 'in_progress') {
-            task.style.display = (status === 'in_progress') ? 'flex' : 'none';
-        } else if (filter === 'completed') {
-            task.style.display = (status === 'completed') ? 'flex' : 'none';
-        }
+        const shouldShow = filter === 'all' || status === filter;
+        task.classList.toggle('hidden', !shouldShow);
     });
 
     showEmptyStateIfNeeded();
@@ -292,13 +285,12 @@ function updateTaskCardStatus(taskItem, newStatus) {
         );
 
         if (shouldHide) {
-            taskItem.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
-            taskItem.style.opacity = '0';
-            taskItem.style.transform = 'scale(0.95)';
+            taskItem.classList.add('is-fading-out');
             setTimeout(() => {
-                taskItem.style.display = 'none';
-                taskItem.style.opacity = '';
-                taskItem.style.transform = '';
+                taskItem.classList.remove('is-fading-out');
+                if (currentFilter !== 'all' && taskItem.dataset.status !== currentFilter) {
+                    taskItem.classList.add('hidden');
+                }
                 showEmptyStateIfNeeded();
             }, 250);
         }
@@ -353,9 +345,7 @@ if (tasksContainer) {
                 });
                 if (!confirmed) return;
 
-                deleteBtn.style.pointerEvents = 'none';
-                taskItem.style.opacity = '0.3';
-                taskItem.style.transform = 'scale(0.96)';
+                taskItem.classList.add('is-pending-delete');
 
                 fetch(`/tasks/${taskId}`, {
                     method: 'DELETE',
@@ -368,27 +358,19 @@ if (tasksContainer) {
                 .then(res => res.json())
                 .then(data => {
                     if (data.success) {
-                        taskItem.style.transition = 'all 0.25s ease';
-                        taskItem.style.height = '0';
-                        taskItem.style.padding = '0';
-                        taskItem.style.margin = '0';
-                        taskItem.style.opacity = '0';
+                        taskItem.classList.add('is-removing');
                         setTimeout(() => {
                             taskItem.remove();
                             updateCounters();
                             showEmptyStateIfNeeded();
                         }, 250);
                     } else {
-                        taskItem.style.opacity = '1';
-                        taskItem.style.transform = 'none';
-                        deleteBtn.style.pointerEvents = 'auto';
+                        taskItem.classList.remove('is-pending-delete');
                     }
                 })
                 .catch(err => {
                     console.error('Ошибка удаления задачи:', err);
-                    taskItem.style.opacity = '1';
-                    taskItem.style.transform = 'none';
-                    deleteBtn.style.pointerEvents = 'auto';
+                    taskItem.classList.remove('is-pending-delete');
                 });
             }
             return;

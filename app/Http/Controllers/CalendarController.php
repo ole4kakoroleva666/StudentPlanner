@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\DayNote;
+use App\Models\DefaultScheduleLesson;
 use App\Models\Homework;
 use App\Models\ScheduleLesson;
 use App\Models\Task;
@@ -37,6 +38,8 @@ class CalendarController extends Controller
             ->get()
             ->groupBy('day_of_week');
 
+        $defaultLessonsByDay = DefaultScheduleLesson::all()->groupBy('day_of_week');
+
         $homeworksByDate = Homework::where('user_id', $userId)
             ->whereBetween('deadline', [$start->toDateString(), $end->toDateString()])
             ->get()
@@ -59,7 +62,10 @@ class CalendarController extends Controller
             
             $isoDay = $date->dayOfWeekIso;
 
-            $lessonsCount = $isoDay <= 6 ? 4 : 0;
+            $dayLessons = $lessonsByDay->get($isoDay, collect());
+            $lessonsCount = ($dayLessons->isNotEmpty()
+                ? $dayLessons
+                : $defaultLessonsByDay->get($isoDay, collect()))->count();
             $hwCount = $homeworksByDate->get($dateStr)?->count() ?? 0;
             $tasksCount = $tasksByDate->get($dateStr)?->count() ?? 0;
 
@@ -80,14 +86,23 @@ class CalendarController extends Controller
         $userId = Auth::id();
         $isoDay = $date->dayOfWeekIso;
 
-        $lessons = $isoDay <= 6
-            ? collect([
-                ['time' => '08:30 — 10:05', 'subject' => 'Математический анализ', 'classroom' => '2-204', 'teacher' => 'Иванова Ольга Сергеевна'],
-                ['time' => '10:15 — 11:50', 'subject' => 'Проектирование и разработка интерфейсов', 'classroom' => '1-306', 'teacher' => 'Гунько Григорий Александрович'],
-                ['time' => '12:30 — 14:05', 'subject' => 'Базы данных', 'classroom' => '3-102', 'teacher' => 'Смирнов Алексей Викторович'],
-                ['time' => '14:15 — 15:50', 'subject' => 'Компьютерные сети', 'classroom' => '2-110', 'teacher' => 'Кузнецов Дмитрий Павлович'],
-            ])
-            : collect();
+        $lessons = ScheduleLesson::where('user_id', $userId)
+            ->where('day_of_week', $isoDay)
+            ->orderBy('time_range')
+            ->get();
+
+        if ($lessons->isEmpty()) {
+            $lessons = DefaultScheduleLesson::where('day_of_week', $isoDay)
+                ->orderBy('time_range')
+                ->get();
+        }
+
+        $lessons = $lessons->map(fn ($lesson) => [
+                'time'      => $lesson->time_range,
+                'subject'   => $lesson->subject,
+                'classroom' => $lesson->classroom ?: '—',
+                'teacher'   => $lesson->teacher ?: '—',
+            ]);
 
         $homeworks = Homework::where('user_id', $userId)
             ->whereDate('deadline', $date->toDateString())

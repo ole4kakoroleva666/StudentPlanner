@@ -28,11 +28,8 @@ body {
     margin-bottom: 1rem;
 }
 
-.optional-label {
-    font-size: 1.3rem;
-    font-family: "RobotoRegular", sans-serif;
-    color: #9AA0C3;
-    font-weight: normal;
+.new-homework-input {
+    position: relative;
 }
 
 .new-homework-input input {
@@ -53,6 +50,10 @@ body {
     border-color: #636AA3;
     background-color: #FFFFFF;
     box-shadow: 0 0 0 0.3rem rgba(99, 106, 163, 0.15);
+}
+
+.new-homework-input input.is-invalid {
+    border-color: #EB5757;
 }
 
 .new-homework-input input::placeholder {
@@ -199,6 +200,10 @@ body {
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
     max-height: 24rem;
     overflow-y: auto;
+}
+
+.subject-suggestions.is-visible {
+    display: block;
 }
 
 .suggestion-item {

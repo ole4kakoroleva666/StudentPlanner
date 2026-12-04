@@ -60,7 +60,7 @@ function renderLessons(lessons) {
 
     if (!lessons || lessons.length === 0) {
         lessonsContainer.innerHTML = `
-            <div style="text-align: center; padding: 4rem 1rem; color: #9AA0C3; font-size: 1.8rem; font-family: 'RobotoRegular';">
+            <div class="calendar-empty">
                 В этот день занятий нет
             </div>
         `;
@@ -97,7 +97,7 @@ function renderDayTasks() {
     tasksList.innerHTML = '';
 
     if (dayTasks.length === 0) {
-        tasksList.innerHTML = '<p style="color: #9AA0C3; font-size: 1.5rem; text-align: center; padding: 2rem 0;">На этот день задач нет</p>';
+        tasksList.innerHTML = '<p class="calendar-empty calendar-empty--small">На этот день задач нет</p>';
         return;
     }
 
@@ -121,7 +121,7 @@ function renderDayHomework() {
     hwList.innerHTML = '';
 
     if (dayHomework.length === 0) {
-        hwList.innerHTML = '<p style="color: #9AA0C3; font-size: 1.5rem; text-align: center; padding: 2rem 0;">На этот день заданий нет</p>';
+        hwList.innerHTML = '<p class="calendar-empty calendar-empty--small">На этот день заданий нет</p>';
         return;
     }
 

@@ -8,25 +8,25 @@ function init() {
 
 
     btn.addEventListener('click', function() {
-        modal.style.display = 'block';
+        modal.hidden = false;
     });
 
 
     closeBtn.addEventListener('click', function() {
-        modal.style.display = 'none';
+        modal.hidden = true;
     });
 
 
     window.addEventListener('click', function(e) {
         if (e.target === modal) {
-            modal.style.display = 'none';
+            modal.hidden = true;
         }
     });
 
 
     document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape' && modal.style.display === 'block') {
-            modal.style.display = 'none';
+        if (e.key === 'Escape' && !modal.hidden) {
+            modal.hidden = true;
         }
     });
 }

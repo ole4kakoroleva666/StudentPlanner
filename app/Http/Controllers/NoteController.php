@@ -153,11 +153,15 @@ class NoteController extends Controller
     private function sanitizeHtml(string $html): string
     {
         $allowedTags = '<b><strong><i><em><u><h1><h2><p><br><ul><ol><li><div><span>';
+        $html = preg_replace('/<(script|style)\b[^>]*>.*?<\/\1\s*>/isu', '', $html) ?? $html;
+        $html = preg_replace('/<!--[\s\S]*?-->/', '', $html) ?? $html;
         $cleaned = strip_tags($html, $allowedTags);
 
-        
-        $cleaned = preg_replace('/\s+on[a-z]+\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s>]+)/iu', '', $cleaned) ?? $cleaned;
-        $cleaned = preg_replace('/\s+style\s*=\s*(?:"[^"]*"|\'[^\']*\')/iu', '', $cleaned) ?? $cleaned;
+        $cleaned = preg_replace_callback(
+            '/<(\/?)(b|strong|i|em|u|h1|h2|p|br|ul|ol|li|div|span)\b[^>]*>/iu',
+            static fn (array $match): string => '<' . $match[1] . strtolower($match[2]) . '>',
+            $cleaned
+        ) ?? $cleaned;
 
         return trim($cleaned);
     }

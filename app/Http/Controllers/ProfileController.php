@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Note;
 use App\Models\PersonalFile;
 use App\Models\Task;
+use App\Rules\PasswordStrength;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -93,6 +94,7 @@ class ProfileController extends Controller
                 'string',
                 'min:3',
                 'max:20',
+                'regex:/\A[A-Za-z0-9_.-]+\z/',
                 Rule::unique('users', 'username')->ignore($user->id),
             ],
             'email' => [
@@ -108,6 +110,7 @@ class ProfileController extends Controller
             'username.required' => 'Введите имя пользователя.',
             'username.min'      => 'Имя должно содержать минимум 3 символа.',
             'username.max'      => 'Имя не должно превышать 20 символов.',
+            'username.regex'    => 'Имя пользователя может содержать только латинские буквы, цифры и символы . _ -.',
             'username.unique'   => 'Это имя пользователя уже занято.',
             'email.required'    => 'Введите email.',
             'email.email'       => 'Введите корректный email.',
@@ -135,12 +138,13 @@ class ProfileController extends Controller
     {
         $request->validate([
             'current_password' => 'required|string',
-            'password'         => 'required|string|min:6|confirmed',
+            'password'         => ['required', 'string', 'min:6', 'confirmed', new PasswordStrength()],
         ], [
             'current_password.required' => 'Введите текущий пароль.',
             'password.required'         => 'Введите новый пароль.',
             'password.min'              => 'Новый пароль должен содержать минимум 6 символов.',
             'password.confirmed'        => 'Пароли не совпадают.',
+            'password.regex'            => 'Пароль должен содержать только латинские буквы, цифры и специальные символы.',
         ]);
 
         $user = Auth::user();

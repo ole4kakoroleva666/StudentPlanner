@@ -3,9 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Rules\PasswordStrength;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
@@ -21,8 +21,8 @@ class AuthController extends Controller
         
         $validated = $request->validate([
             'email' => 'required|email|max:255|unique:users,email',
-            'username' => 'required|string|min:3|max:20|unique:users,username',
-            'password' => 'required|string|min:6|confirmed',
+            'username' => ['required', 'string', 'min:3', 'max:20', 'regex:/\A[A-Za-z0-9_.-]+\z/', 'unique:users,username'],
+            'password' => ['required', 'string', 'min:6', 'confirmed', new PasswordStrength()],
         ], [
             'email.required' => 'Введите email',
             'email.email' => 'Введите корректный email',
@@ -30,6 +30,7 @@ class AuthController extends Controller
             'username.required' => 'Введите имя пользователя',
             'username.min' => 'Имя должно содержать минимум 3 символа',
             'username.max' => 'Имя не должно превышать 20 символов',
+            'username.regex' => 'Имя пользователя может содержать только латинские буквы, цифры и символы . _ -',
             'username.unique' => 'Это имя уже занято',
             'password.required' => 'Введите пароль',
             'password.min' => 'Пароль должен содержать минимум 6 символов',
@@ -40,7 +41,7 @@ class AuthController extends Controller
         $user = User::create([
             'email' => $validated['email'],
             'username' => $validated['username'],
-            'password' => Hash::make($validated['password']),
+            'password' => $validated['password'],
         ]);
 
         
@@ -61,11 +62,13 @@ class AuthController extends Controller
     {
         
         $credentials = $request->validate([
-            'login' => 'required|string',
-            'password' => 'required|string',
+            'login' => ['required', 'string', 'regex:/\A[A-Za-z0-9@._+-]+\z/'],
+            'password' => ['required', 'string', 'regex:/\A[\x20-\x7E]+\z/'],
         ], [
             'login.required' => 'Введите email или имя пользователя',
+            'login.regex' => 'Логин должен содержать латинские буквы и допустимые символы email.',
             'password.required' => 'Введите пароль',
+            'password.regex' => 'Пароль должен содержать только латинские буквы, цифры и специальные символы.',
         ]);
 
         

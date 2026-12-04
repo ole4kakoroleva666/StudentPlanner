@@ -1,17 +1,13 @@
-<!DOCTYPE html>
-<html lang="ru">
+@extends('main')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StudentPlanner</title>
-    <link rel="icon" type="image/svg+xml" href="{{ asset('media/favicon.svg') }}">
+@section('assets')
+@vite(['resources/css/welcome.css', 'resources/js/welcome.js'])
+@endsection
 
-    @vite(['resources/css/welcome.css', 'resources/js/welcome.js'])
-</head>
+@section('hideChrome', 'yes')
 
-<body>
-    <main class="welcome-main">
+@section('content')
+<main class="welcome-main">
         <div class="welcome-container">
 
             <div class="welcome-left">
@@ -109,6 +105,4 @@
 
         </div>
     </main>
-</body>
-
-</html>
+@endsection

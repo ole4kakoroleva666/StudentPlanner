@@ -304,7 +304,7 @@
 .card-calendar-days > .day-prev,
 .card-calendar-days > .day-next {
   color: #BEC4E3;
-  cursor: default;
+  cursor: pointer;
 }
 
 .card-calendar-days > .day:not(.day-prev):not(.day-next):hover {
@@ -615,6 +615,10 @@
   text-align: center;
   width: 100%;
   margin-top: 3rem;
+}
+
+.empty-state--files {
+  margin-top: 2rem;
 }
 
 .sheduleheader a {

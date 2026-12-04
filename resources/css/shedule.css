@@ -1,4 +1,4 @@
-﻿@import './base.css';
+@import './base.css';
 
 body {
     background-color: #F5F6FF;
@@ -52,46 +52,6 @@ body {
     transform: scale(0.95);
 }
 
-.all-card {
-    display: grid;
-    grid-template-columns: repeat(3, 39rem);
-    gap: 5.4rem;
-    justify-content: center;
-    margin: 0 auto;
-    padding-bottom: 13.3rem;
-}
-
-.week-content {
-    display: none;
-    animation: fadeInSchedule 0.25s ease-in-out;
-}
-
-.week-content.active {
-    display: grid;
-}
-
-@keyframes fadeInSchedule {
-    from {
-        opacity: 0;
-        transform: translateY(4px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes fadeInSchedule {
-    from {
-        opacity: 0;
-        transform: translateY(6px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
 .no-lessons {
     display: flex;
     align-items: center;
@@ -100,7 +60,7 @@ body {
     min-height: 14rem;
     color: #9AA0C2;
     font-family: 'RobotoRegular', sans-serif;
-    font-size: 1.6rem;
+    font-size: 1.4rem;
 }
 
 .all-card {
@@ -136,29 +96,26 @@ body {
 }
 
 .day-header .date {
-    font-family: "RobotoRegular";
+    font-family: 'RobotoRegular';
     font-size: 1.8rem;
     color: #636AA3;
 }
-
 
 .day-lessons {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
     flex-grow: 1;
-    overflow-y: scroll;
+    overflow-y: auto;
     padding-right: 0.5rem;
     max-height: 35rem;
     position: relative;
-    
     scrollbar-width: thin;
     scrollbar-color: #636AA3 #f1f1f1;
 }
 
 .day-lessons::-webkit-scrollbar {
     width: 0.6rem;
-    -webkit-appearance: initial;
 }
 
 .day-lessons::-webkit-scrollbar-track {
@@ -190,9 +147,9 @@ body {
     align-items: flex-start;
     gap: 1rem;
     margin-bottom: 0.8rem;
-    font-size: 1.6rem;
+    font-size: 1.4rem;
     color: #3C3E4C;
-    font-family: "RobotoRegular";
+    font-family: 'RobotoRegular';
 }
 
 .icons {
@@ -202,7 +159,7 @@ body {
     margin-top: 0.3rem;
 }
 
-.time>p {
+.time > p {
     color: #636AA3;
 }
 
@@ -234,10 +191,7 @@ body {
     .subject,
     .classroom,
     .teacher {
-        font-size: 1.5rem;
-    }
-    .day-lessons {
-        overflow-y: scroll;
+        font-size: 1.35rem;
     }
 }
 
@@ -288,12 +242,11 @@ body {
     .day-lessons {
         max-height: 28rem;
         gap: 1.2rem;
-        overflow-y: scroll;
-        padding-right: 1rem; 
+        padding-right: 1rem;
     }
+
     .day-lessons::-webkit-scrollbar {
         width: 0.8rem;
-        -webkit-appearance: initial;
     }
 
     .lesson {
@@ -304,7 +257,7 @@ body {
     .subject,
     .classroom,
     .teacher {
-        font-size: 1.4rem;
+        font-size: 1.3rem;
         margin-bottom: 0.6rem;
         gap: 0.8rem;
     }
@@ -363,7 +316,6 @@ body {
     .day-lessons {
         max-height: 30rem;
         gap: 1rem;
-        overflow-y: scroll;
     }
 
     .lesson {
@@ -374,7 +326,7 @@ body {
     .subject,
     .classroom,
     .teacher {
-        font-size: 1.4rem;
+        font-size: 1.3rem;
         margin-bottom: 0.5rem;
         gap: 0.8rem;
         flex-wrap: wrap;
@@ -424,190 +376,12 @@ body {
     .subject,
     .classroom,
     .teacher {
-        font-size: 1.6rem;
+        font-size: 1.4rem;
         gap: 0.8rem;
     }
 
     .icons {
         width: 1.6rem;
         height: 1.6rem;
-    }
-}
-
-
-
-.lesson {
-    position: relative;
-}
-
-.lesson-delete-btn {
-    position: absolute;
-    top: 0.8rem;
-    right: 0.8rem;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    opacity: 0.45;
-    padding: 0.3rem;
-    border-radius: 0.6rem;
-    transition: opacity 0.2s ease, background-color 0.2s ease;
-}
-
-.lesson-delete-btn:hover {
-    opacity: 1;
-    background-color: #FDF2F4;
-}
-
-.lesson-delete-btn img {
-    width: 1.6rem;
-    height: 1.6rem;
-    display: block;
-}
-
-.add-lesson-btn {
-    width: 100%;
-    margin-top: 1.2rem;
-    padding: 0.9rem 1.4rem;
-    border-radius: 1rem;
-    border: 0.1rem dashed #BEC4E3;
-    background-color: #F8F9FE;
-    color: #636AA3;
-    font-family: "RobotoMedium", sans-serif;
-    font-size: 1.5rem;
-    cursor: pointer;
-    transition: background-color 0.2s ease, border-color 0.2s ease;
-}
-
-.add-lesson-btn:hover {
-    background-color: #EEF0FC;
-    border-color: #636AA3;
-}
-
-.schedule-modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background-color: rgba(60, 62, 76, 0.45);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 2rem;
-    z-index: 1000;
-}
-
-.schedule-modal-backdrop[hidden] {
-    display: none;
-}
-
-.schedule-modal {
-    width: 100%;
-    max-width: 46rem;
-    background-color: #FFFFFF;
-    border-radius: 2rem;
-    box-shadow: 0 20px 60px rgba(60, 62, 76, 0.25);
-    overflow: hidden;
-}
-
-.schedule-modal-head {
-    background-color: #BEC4E3;
-    padding: 1.6rem 2.2rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.schedule-modal-head h3 {
-    font-family: 'JostSemiBold', sans-serif;
-    font-size: 2rem;
-    color: #3C3E4C;
-}
-
-.schedule-modal-close {
-    background: transparent;
-    border: none;
-    font-size: 2.6rem;
-    line-height: 1;
-    color: #3C3E4C;
-    cursor: pointer;
-}
-
-.schedule-modal-body {
-    padding: 2.2rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1.4rem;
-}
-
-.sched-field {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-}
-
-.sched-field label {
-    font-size: 1.4rem;
-    color: #64677E;
-    font-family: "RobotoMedium", sans-serif;
-}
-
-.sched-field input {
-    width: 100%;
-    padding: 1rem 1.3rem;
-    border-radius: 1rem;
-    border: 0.1rem solid #BEC4E3;
-    background-color: #F8F9FE;
-    font-size: 1.6rem;
-    color: #3C3E4C;
-}
-
-.sched-field input:focus {
-    background-color: #FFFFFF;
-    border-color: #636AA3;
-}
-
-.sched-error {
-    font-size: 1.4rem;
-    color: #C84B5A;
-    min-height: 1.6rem;
-}
-
-.sched-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 1rem;
-    margin-top: 0.4rem;
-}
-
-.sched-btn-cancel,
-.sched-btn-save {
-    padding: 0.9rem 1.8rem;
-    border-radius: 1rem;
-    font-size: 1.5rem;
-    cursor: pointer;
-}
-
-.sched-btn-cancel {
-    background-color: #E6E7F6;
-    color: #3C3E4C;
-}
-
-.sched-btn-save {
-    background-color: #636AA3;
-    color: #FFFFFF;
-}
-
-.sched-btn-save:hover {
-    background-color: #4f5691;
-}
-
-
-@media (max-width: 768px) {
-    .day-card {
-        height: auto;
-    }
-
-    .day-lessons {
-        max-height: none;
-        overflow-y: visible;
-        padding-right: 0;
     }
 }

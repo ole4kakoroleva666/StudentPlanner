@@ -230,29 +230,6 @@ body {
     color: #9AA0C3;
 }
 
-.add-homework-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 1rem;
-    width: 100%;
-    padding: 1.5rem;
-    background-color: #636AA3;
-    color: #FFF;
-    border: none;
-    border-radius: 1rem;
-    font-family: "RobotoRegular";
-    font-size: 1.6rem;
-    cursor: pointer;
-    transition: background-color 0.2s;
-}
-
-
-.add-homework-btn img {
-    width: 2rem;
-    height: 2rem;
-}
-
 .notesblock {
     background-color: #FFF;
     border-radius: 2rem;
@@ -358,31 +335,6 @@ body {
 .note-task>input:checked+label {
     text-decoration: line-through;
     color: #9AA0C3;
-}
-
-.add-note-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 1rem;
-    width: 100%;
-    padding: 1.5rem;
-    background-color: #636AA3;
-    color: #FFF;
-    border-radius: 1rem;
-    font-family: "RobotoRegular";
-    font-size: 1.6rem;
-    cursor: pointer;
-    transition: background-color 0.2s;
-}
-
-.add-note-btn:hover {
-    background-color: #4A508F;
-}
-
-.add-note-btn img {
-    width: 2rem;
-    height: 2rem;
 }
 
 
@@ -615,18 +567,6 @@ body {
         width: 2.8rem;
         height: 2.8rem;
     }
-
-    .add-homework-btn,
-    .add-note-btn {
-        padding: 1.2rem;
-        font-size: 1.4rem;
-    }
-
-    .add-homework-btn img,
-    .add-note-btn img {
-        width: 1.8rem;
-        height: 1.8rem;
-    }
 }
 
 @media (max-width: 480px) {
@@ -683,12 +623,6 @@ body {
     .note-task>input {
         width: 2.4rem;
         height: 2.4rem;
-    }
-
-    .add-homework-btn,
-    .add-note-btn {
-        font-size: 1.3rem;
-        padding: 1rem;
     }
 
     .main-calendarOneDay {
@@ -749,6 +683,19 @@ body {
 
 #lessonsContainer::-webkit-scrollbar-thumb:hover {
     background: #636AA3;
+}
+
+.calendar-empty {
+    text-align: center;
+    padding: 4rem 1rem;
+    color: #9AA0C3;
+    font-size: 1.8rem;
+    font-family: "RobotoRegular", sans-serif;
+}
+
+.calendar-empty--small {
+    font-size: 1.5rem;
+    padding: 2rem 0;
 }
 
 @media (max-width: 768px) {

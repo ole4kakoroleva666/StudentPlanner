@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\DefaultScheduleLesson;
 use App\Models\ScheduleLesson;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -10,11 +11,28 @@ class ScheduleController extends Controller
 {
     public function index()
     {
-        $lessons = ScheduleLesson::where('user_id', Auth::id())
+        $userLessonsByDay = ScheduleLesson::where('user_id', Auth::id())
             ->orderBy('day_of_week')
             ->orderBy('time_range')
             ->get()
-            ->map(fn (ScheduleLesson $l) => $this->serialize($l));
+            ->groupBy('day_of_week');
+
+        $defaultLessonsByDay = DefaultScheduleLesson::orderBy('day_of_week')
+            ->orderBy('time_range')
+            ->get()
+            ->groupBy('day_of_week');
+
+        $lessons = collect();
+        foreach (range(1, 6) as $dayOfWeek) {
+            $dayLessons = $userLessonsByDay->get($dayOfWeek, collect());
+            $lessons = $lessons->concat(
+                $dayLessons->isNotEmpty()
+                    ? $dayLessons
+                    : $defaultLessonsByDay->get($dayOfWeek, collect())
+            );
+        }
+
+        $lessons = $lessons->map(fn ($lesson) => $this->serialize($lesson))->values();
 
         return view('shedule', ['lessons' => $lessons]);
     }
@@ -59,16 +77,21 @@ class ScheduleController extends Controller
         return response()->json(['success' => true]);
     }
 
-    private function serialize(ScheduleLesson $lesson): array
+    private function serialize(ScheduleLesson|DefaultScheduleLesson $lesson): array
     {
-        return [
+        $data = [
             'id'          => $lesson->id,
             'day_of_week' => (int) $lesson->day_of_week,
             'time'        => $lesson->time_range,
             'subject'     => $lesson->subject,
             'classroom'   => $lesson->classroom ?: '—',
             'teacher'     => $lesson->teacher ?: '—',
-            'deleteUrl'   => route('schedule.destroy', $lesson),
         ];
+
+        if ($lesson instanceof ScheduleLesson) {
+            $data['deleteUrl'] = route('schedule.destroy', $lesson);
+        }
+
+        return $data;
     }
 }

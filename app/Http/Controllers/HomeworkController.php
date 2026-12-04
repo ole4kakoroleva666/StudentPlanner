@@ -15,7 +15,7 @@ class HomeworkController extends Controller
         $homeworks = Homework::where('user_id', Auth::id())
             ->latest()
             ->get()
-            ->map(fn (Homework $hw) => $this->serialize($hw));
+            ->map(fn (Homework $hw) => $this->serialize($hw)); #посмотреть что делает функция
 
         return view('homework', ['homeworks' => $homeworks]);
     }
@@ -24,7 +24,7 @@ class HomeworkController extends Controller
     {
         $subjects = Homework::where('user_id', Auth::id())
             ->select('subject')
-            ->distinct()
+            ->distinct() #???
             ->pluck('subject');
 
         return view('homeworkNew', ['subjects' => $subjects]);

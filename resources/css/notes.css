@@ -518,6 +518,10 @@ body {
     word-break: break-word;
 }
 
+.note-empty {
+    color: #9AA0C3;
+}
+
 .note-modal-editor {
     min-height: 18rem;
     max-height: 45vh;

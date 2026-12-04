@@ -35,19 +35,6 @@ function init() {
         calYearSelect.appendChild(option);
     }
 
-    function normalizeDateToISO(deadlineStr) {
-        if (!deadlineStr) return null;
-        const s = String(deadlineStr).trim();
-        if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
-        const parts = s.split('.');
-        if (parts.length === 3) {
-            const [d, m, y] = parts;
-            const fullYear = y.length === 2 ? '20' + y : y;
-            return `${fullYear}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
-        }
-        return null;
-    }
-
     async function fetchCalendarEvents(year, month) {
         try {
             const res = await fetch(`/calendar/events?year=${year}&month=${month + 1}`, {
@@ -99,7 +86,6 @@ function init() {
             const pDay = String(dayNum).padStart(2, '0');
             const pDateStr = `${prevDate.getFullYear()}-${pMonth}-${pDay}`;
 
-            dayDiv.style.cursor = 'pointer';
             dayDiv.addEventListener('click', function () {
                 window.location.href = `/calendarOneDay?date=${pDateStr}`;
             });
@@ -159,7 +145,6 @@ function init() {
             const nDay = String(nextDay).padStart(2, '0');
             const nDateStr = `${nextDate.getFullYear()}-${nMonth}-${nDay}`;
 
-            dayDiv.style.cursor = 'pointer';
             dayDiv.addEventListener('click', function () {
                 window.location.href = `/calendarOneDay?date=${nDateStr}`;
             });

@@ -110,7 +110,7 @@ function renderMainHomework() {
     hwContainer.innerHTML = '';
 
     if (!homeHomeworks || homeHomeworks.length === 0) {
-        hwContainer.innerHTML = '<p class="empty-state" style="color: #9AA0C3; font-size: 1.6rem; text-align: center; margin-top: 3rem;">Домашних заданий пока нет</p>';
+        hwContainer.innerHTML = '<p class="empty-state">Домашних заданий пока нет</p>';
         return;
     }
 
@@ -614,7 +614,6 @@ if (miniCalendarDays && miniCalMonthSelect && miniCalYearSelect) {
             const pDay = String(dayNum).padStart(2, '0');
             const pDateStr = `${prevDate.getFullYear()}-${pMonth}-${pDay}`;
 
-            dayDiv.style.cursor = 'pointer';
             dayDiv.addEventListener('click', function () {
                 window.location.href = `/calendarOneDay?date=${pDateStr}`;
             });
@@ -657,7 +656,6 @@ if (miniCalendarDays && miniCalMonthSelect && miniCalYearSelect) {
             const nDay = String(nextDay).padStart(2, '0');
             const nDateStr = `${nextDate.getFullYear()}-${nMonth}-${nDay}`;
 
-            dayDiv.style.cursor = 'pointer';
             dayDiv.addEventListener('click', function () {
                 window.location.href = `/calendarOneDay?date=${nDateStr}`;
             });
@@ -708,8 +706,7 @@ function showFilesEmptyState() {
     if (!filesContainer) return;
     if (filesContainer.querySelector('.onefile') || filesContainer.querySelector('.empty-state')) return;
     const p = document.createElement('p');
-    p.className = 'empty-state';
-    p.style.cssText = 'color: #9AA0C3; font-size: 1.6rem; text-align: center; width: 100%; margin-top: 2rem;';
+    p.className = 'empty-state empty-state--files';
     p.textContent = 'Файлы ещё не загружены';
     filesContainer.appendChild(p);
 }
