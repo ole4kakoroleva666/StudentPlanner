@@ -1,9 +1,5 @@
 ﻿@import './base.css';
 
-body {
-    background-color: #F5F6FF;
-}
-
 .create-my-homework {
     display: flex;
     flex-direction: column;

@@ -144,7 +144,6 @@ class ProfileController extends Controller
             'password.required'         => 'Введите новый пароль.',
             'password.min'              => 'Новый пароль должен содержать минимум 6 символов.',
             'password.confirmed'        => 'Пароли не совпадают.',
-            'password.regex'            => 'Пароль должен содержать только латинские буквы, цифры и специальные символы.',
         ]);
 
         $user = Auth::user();
@@ -158,7 +157,7 @@ class ProfileController extends Controller
         }
 
         $user->update([
-            'password' => Hash::make($request->input('password')),
+            'password' => $request->input('password'),
         ]);
 
         return response()->json([

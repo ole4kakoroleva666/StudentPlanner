@@ -71,15 +71,12 @@ main > section > .container {
     min-width: 0;
 }
 
-button,
-input {
+button, input {
     outline: none;
     border: none;
 }
 
-button:active,
-button:focus,
-button:focus-visible {
+button:active, button:focus, button:focus-visible {
     outline: none;
     box-shadow: none;
 }
@@ -189,8 +186,7 @@ nav a:first-child {
     margin-left: 0;
 }
 
-nav>img,
-nav a>img {
+nav>img, nav a>img {
     width: 3.2rem;
     height: 3.2rem;
 }
@@ -506,22 +502,18 @@ footer {
     color: var(--text-dark);
 }
 
-.footer-info,
-.footer-contact {
+.footer-info, .footer-contact {
     max-width: 28rem;
 }
 
-.footer-info h4,
-.footer-contact h4,
-.footer-social h4 {
+.footer-info h4, .footer-contact h4, .footer-social h4 {
     margin-bottom: 1rem;
     font-size: 1.6rem;
     font-family: "RobotoMedium", sans-serif;
     color: var(--text-dark);
 }
 
-.footer-info p,
-.footer-contact p {
+.footer-info p, .footer-contact p {
     font-size: 1.4rem;
     line-height: 1.4;
     color: var(--text-dark);
@@ -603,8 +595,7 @@ footer {
         margin-top: 0.4rem;
     }
 
-    header.is-menu-open nav > a:not(:first-child):hover,
-    header.is-menu-open nav > a.active:not(:first-child) {
+    header.is-menu-open nav > a:not(:first-child):hover, header.is-menu-open nav > a.active:not(:first-child) {
         background-color: #FFFFFF;
         color: var(--primary);
     }
@@ -729,8 +720,7 @@ footer {
     gap: 1.2rem;
 }
 
-.sp-confirm-cancel,
-.sp-confirm-delete {
+.sp-confirm-cancel, .sp-confirm-delete {
     border: none;
     border-radius: 1.2rem;
     padding: 1.1rem 2.2rem;
@@ -759,7 +749,6 @@ footer {
     background-color: #D94343;
 }
 
-.sp-confirm-cancel:active,
-.sp-confirm-delete:active {
+.sp-confirm-cancel:active, .sp-confirm-delete:active {
     transform: scale(0.97);
 }

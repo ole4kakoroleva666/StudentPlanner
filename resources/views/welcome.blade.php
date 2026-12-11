@@ -1,7 +1,7 @@
 @extends('main')
 
 @section('assets')
-@vite(['resources/css/welcome.css', 'resources/js/welcome.js'])
+@vite(['resources/css/welcome.css'])
 @endsection
 
 @section('hideChrome', 'yes')

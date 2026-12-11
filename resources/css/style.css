@@ -181,8 +181,7 @@
   position: relative;
 }
 
-.card-body-tasks-task>input:checked ~ .task-text-content label,
-.card-body-tasks-task>input:checked ~ .task-text-content p {
+.card-body-tasks-task>input:checked ~ .task-text-content label, .card-body-tasks-task>input:checked ~ .task-text-content p {
   color: #9AA0C3;
 }
 
@@ -231,8 +230,7 @@
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.calendar-select:hover,
-.calendar-select:focus {
+.calendar-select:hover, .calendar-select:focus {
   background-color: rgba(99, 106, 163, 0.1);
   border-color: rgba(99, 106, 163, 0.25);
 }
@@ -301,8 +299,7 @@
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.card-calendar-days > .day-prev,
-.card-calendar-days > .day-next {
+.card-calendar-days > .day-prev, .card-calendar-days > .day-next {
   color: #BEC4E3;
   cursor: pointer;
 }
@@ -359,10 +356,7 @@
   text-align: center;
 }
 
-.time,
-.teacher,
-.classroom,
-.subject {
+.time, .teacher, .classroom, .subject {
   display: flex;
   align-items: flex-start;
   gap: 0.8rem;
@@ -372,10 +366,7 @@
   line-height: 1.35;
 }
 
-.time img,
-.subject img,
-.classroom img,
-.teacher img {
+.time img, .subject img, .classroom img, .teacher img {
   width: 1.6rem;
   height: 1.6rem;
   flex-shrink: 0;
@@ -430,8 +421,7 @@
   background-color: #F2F4FC;
 }
 
-.card-body-notes-note:focus,
-.card-body-notes-note:active {
+.card-body-notes-note:focus, .card-body-notes-note:active {
   outline: none;
 }
 
@@ -442,11 +432,34 @@
   margin-bottom: 0.6rem;
 }
 
-.card-body-notes-note p {
+.note-preview-content {
   font-family: "RobotoRegular", sans-serif;
   font-size: 1.3rem;
   color: #64677E;
   line-height: 1.4;
+  max-height: 3.64rem;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.note-preview-content p,
+.note-preview-content h1,
+.note-preview-content h2,
+.note-preview-content ul,
+.note-preview-content ol {
+  margin: 0;
+}
+
+.note-preview-content h1,
+.note-preview-content h2 {
+  display: inline;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.note-preview-content ul,
+.note-preview-content ol {
+  padding-left: 1.6rem;
 }
 
 .card-body-input-plus {
@@ -493,8 +506,7 @@
   background-color: #F8F9FF;
 }
 
-.onefile>p,
-.onefile-name {
+.onefile>p, .onefile-name {
   font-size: 1.4rem;
   font-family: "RobotoRegular", sans-serif;
   color: #3C3E4C;
@@ -538,6 +550,24 @@
   max-height: 1.6rem;
 }
 
+.home-add-file-icon {
+  display: inline-block;
+  width: 1.6rem;
+  height: 1.6rem;
+  flex-shrink: 0;
+  background-color: #636AA3;
+  mask: url('/media/plus.svg') center / contain no-repeat;
+}
+
+.hw-deadline-icon {
+  display: inline-block;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  background-color: currentColor;
+  mask: url('/media/calendar-outline.svg') center / contain no-repeat;
+}
+
 @media (max-width: 1200px) {
   .cards {
     gap: 3rem;
@@ -570,10 +600,7 @@
     height: auto;
   }
 
-  .card-body-tasks,
-  .shedules,
-  .card-body-notes,
-  .card-body-files {
+  .card-body-tasks, .shedules, .card-body-notes, .card-body-files {
     max-height: none;
     overflow-y: visible;
     padding-right: 0;
@@ -597,8 +624,7 @@
     gap: 1.2rem;
   }
 
-  .card-body-input > input,
-  .card-body-input > button {
+  .card-body-input > input, .card-body-input > button {
     width: 100%;
     max-width: 100%;
   }
@@ -607,7 +633,6 @@
     width: 100%;
   }
 }
-
 
 .empty-state {
   color: #9AA0C3;
@@ -625,11 +650,7 @@
   cursor: pointer;
 }
 
-/* ==========================================
-   ВСТРОЕННАЯ ФОРМА ДОБАВЛЕНИЯ ДЗ НА ГЛАВНОЙ
-   ========================================== */
-#hwInput[readonly],
-#noteInput[readonly] {
+#hwInput[readonly], #noteInput[readonly] {
   cursor: pointer;
 }
 
@@ -639,8 +660,7 @@
   flex-grow: 1;
 }
 
-.hw-list-view[hidden],
-.hw-inline-form[hidden] {
+.hw-list-view[hidden], .hw-inline-form[hidden] {
   display: none;
 }
 
@@ -651,8 +671,7 @@
   flex-grow: 1;
 }
 
-.hw-inline-input,
-.hw-inline-textarea {
+.hw-inline-input, .hw-inline-textarea {
   width: 100%;
   background-color: #FFF;
   border: 0.1rem solid #EEF0FA;
@@ -676,13 +695,11 @@
   line-height: 1.45;
 }
 
-.hw-inline-input::placeholder,
-.hw-inline-textarea::placeholder {
+.hw-inline-input::placeholder, .hw-inline-textarea::placeholder {
   color: #8A8E9E;
 }
 
-.hw-inline-input:focus,
-.hw-inline-textarea:focus {
+.hw-inline-input:focus, .hw-inline-textarea:focus {
   outline: none;
   border-color: #BEC4E3;
 }

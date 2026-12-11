@@ -1,9 +1,5 @@
 @import './base.css';
 
-body {
-    background-color: #F5F6FF;
-}
-
 .week-date-container {
     display: flex;
     align-items: center;
@@ -139,10 +135,7 @@ body {
     padding: 1.5rem;
 }
 
-.time,
-.subject,
-.classroom,
-.teacher {
+.time, .subject, .classroom, .teacher {
     display: flex;
     align-items: flex-start;
     gap: 1rem;
@@ -187,10 +180,7 @@ body {
         font-size: 1.7rem;
     }
 
-    .time,
-    .subject,
-    .classroom,
-    .teacher {
+    .time, .subject, .classroom, .teacher {
         font-size: 1.35rem;
     }
 }
@@ -253,10 +243,7 @@ body {
         padding: 1.2rem;
     }
 
-    .time,
-    .subject,
-    .classroom,
-    .teacher {
+    .time, .subject, .classroom, .teacher {
         font-size: 1.3rem;
         margin-bottom: 0.6rem;
         gap: 0.8rem;
@@ -322,18 +309,14 @@ body {
         padding: 1.2rem;
     }
 
-    .time,
-    .subject,
-    .classroom,
-    .teacher {
+    .time, .subject, .classroom, .teacher {
         font-size: 1.3rem;
         margin-bottom: 0.5rem;
         gap: 0.8rem;
         flex-wrap: wrap;
     }
 
-    .subject p,
-    .teacher p {
+    .subject p, .teacher p {
         word-break: break-word;
     }
 
@@ -372,10 +355,7 @@ body {
         padding: 1.4rem;
     }
 
-    .time,
-    .subject,
-    .classroom,
-    .teacher {
+    .time, .subject, .classroom, .teacher {
         font-size: 1.4rem;
         gap: 0.8rem;
     }

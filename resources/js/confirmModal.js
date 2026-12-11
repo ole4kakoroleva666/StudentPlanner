@@ -5,7 +5,7 @@ export function confirmDelete({
     cancelText = 'Отмена',
 } = {}) {
     return new Promise((resolve) => {
-        let backdrop = document.getElementById('spConfirmBackdrop');
+        let backdrop = document.querySelector('#spConfirmBackdrop');
         if (!backdrop) {
             backdrop = document.createElement('div');
             backdrop.id = 'spConfirmBackdrop';

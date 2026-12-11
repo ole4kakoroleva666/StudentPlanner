@@ -1,13 +1,6 @@
 ﻿@import './base.css';
 
-body {
-    background-color: #F5F6FF;
-}
-
-.upload-card,
-.files-subtitle,
-.main-private-fiels,
-.files-pagination {
+.upload-card, .files-subtitle, .main-private-fiels, .files-pagination {
     max-width: 90rem;
     margin-left: auto;
     margin-right: auto;
@@ -267,8 +260,7 @@ a.page-btn:hover {
     flex-shrink: 0;
 }
 
-.private-fiels-download,
-.private-fiels-delete {
+.private-fiels-download, .private-fiels-delete {
     background: transparent;
     border: none;
     cursor: pointer;
@@ -291,8 +283,7 @@ a.page-btn:hover {
     transform: translateY(-1px);
 }
 
-.private-fiels-download img,
-.private-fiels-delete img {
+.private-fiels-download img, .private-fiels-delete img {
     width: 2.2rem;
     height: 2.2rem;
     object-fit: contain;
@@ -368,13 +359,11 @@ a.page-btn:hover {
         font-size: 1.7rem;
     }
 
-    .private-fiels-download,
-    .private-fiels-delete {
+    .private-fiels-download, .private-fiels-delete {
         width: 3.6rem;
         height: 3.6rem;
     }
 }
-
 
 .private-fiels-edit {
     display: flex;
@@ -418,8 +407,7 @@ a.page-btn:hover {
     background-color: #FFFFFF;
 }
 
-.file-rename-save,
-.file-rename-cancel {
+.file-rename-save, .file-rename-cancel {
     padding: 0.6rem 1rem;
     border-radius: 0.8rem;
     font-size: 1.4rem;

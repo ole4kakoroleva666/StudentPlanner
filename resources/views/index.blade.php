@@ -109,12 +109,7 @@
                                     <div class="hw-inline-deadline-wrap">
                                         <button type="button" id="hwDeadlineBtn" class="hw-inline-deadline-btn">
                                             <span id="hwDeadlineDisplay">Срок сдачи</span>
-                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                                                <line x1="16" y1="2" x2="16" y2="6"></line>
-                                                <line x1="8" y1="2" x2="8" y2="6"></line>
-                                                <line x1="3" y1="10" x2="21" y2="10"></line>
-                                            </svg>
+                                            <span class="hw-deadline-icon" aria-hidden="true"></span>
                                         </button>
                                         <button type="button" id="hwDeadlineClearBtn" class="hw-inline-deadline-clear" title="Очистить дату" hidden>&times;</button>
                                         <input type="date" id="hwDeadlineInput" class="hw-inline-date-native" tabindex="-1" aria-hidden="true">
@@ -145,7 +140,6 @@
                                     <a id="nextDayBtn">Завтра</a>
                                 </div>
                                 <div class="shedules" id="homeScheduleList"
-                                    data-lessons='@json($scheduleData ?? [])'
                                     data-time-icon="{{ asset('media/time.svg') }}"
                                     data-books-icon="{{ asset('media/books.svg') }}"
                                     data-classroom-icon="{{ asset('media/chool.svg') }}"
@@ -172,7 +166,9 @@
                                     @forelse($notes ?? [] as $note)
                                         <a href="/notes" class="card-body-notes-note">
                                             <h3>{{ $note->title ?: 'Без названия' }}</h3>
-                                            <p>{{ Str::limit(trim(strip_tags($note->content)), 70, '...') ?: 'Пустая заметка' }}</p>
+                                            <div class="note-preview-content">
+                                                {!! $note->content ?: 'Пустая заметка' !!}
+                                            </div>
                                         </a>
                                     @empty
                                         <p class="empty-state">Заметок пока нет</p>
@@ -206,9 +202,7 @@
                             <div>
                                 <input type="file" id="homeFileInput" hidden multiple>
                                 <button type="button" class="card-body-input-plus" id="addFileBtn">
-                                    <svg class="icons" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                        <path d="M16 9H9V16H7V9H0V7H7V0H9V7H16V9Z" fill="#636AA3"/>
-                                    </svg>
+                                    <span class="home-add-file-icon" aria-hidden="true"></span>
                                     Добавить
                                 </button>
                             </div>

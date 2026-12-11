@@ -1,12 +1,10 @@
-﻿import './header.js';
+import './header.js';
 import { confirmDelete } from './confirmModal';
-
 
 const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
 
 function hideEmptyState(container) {
-    const empty = container.querySelector('.empty-state');
-    if (empty) empty.remove();
+    container.querySelector('.empty-state')?.remove();
 }
 
 const taskInput = document.querySelector('#taskInput');
@@ -140,7 +138,6 @@ if (hwContainer) {
     renderMainHomework();
 }
 
-// Открытие/работа встроенной формы добавления ДЗ на главной странице
 const hwListView = document.querySelector('#hwListView');
 const hwInlineForm = document.querySelector('#hwInlineForm');
 const hwSubjectInput = document.querySelector('#hwSubjectInput');
@@ -302,9 +299,6 @@ if (hwInlineForm && hwContainer) {
     });
 }
 
-// ==========================================
-// 3. БЛОК "РАСПИСАНИЕ" (моковые данные)
-// ==========================================
 const prevDayBtn = document.querySelector('#prevDayBtn');
 const nextDayBtn = document.querySelector('#nextDayBtn');
 const currentDayText = document.querySelector('#currentDayText');
@@ -405,9 +399,6 @@ if (prevDayBtn && nextDayBtn && currentDayText && homeScheduleList) {
     });
 }
 
-// ==========================================
-// 4. БЛОК "ЗАМЕТКИ" (с сохранением в БД!)
-// ==========================================
 const noteInput = document.querySelector('#noteInput');
 const notesContainer = document.querySelector('#notesContainer');
 const noteListView = document.querySelector('#noteListView');
@@ -508,13 +499,11 @@ if (noteInlineForm && notesContainer) {
                 noteLink.className = 'card-body-notes-note';
 
                 const titleText = note.title || 'Без названия';
-                const tmpDiv = document.createElement('div');
-                tmpDiv.innerHTML = note.content || '';
-                const plain = (tmpDiv.textContent || tmpDiv.innerText || '').trim() || 'Пустая заметка';
+                const noteContent = note.content || 'Пустая заметка';
 
                 noteLink.innerHTML = `
                     <h3>${escapeHtml(titleText)}</h3>
-                    <p>${escapeHtml(plain.length > 70 ? plain.substring(0, 70) + '...' : plain)}</p>
+                    <div class="note-preview-content">${noteContent}</div>
                 `;
 
                 notesContainer.prepend(noteLink);
@@ -532,9 +521,6 @@ if (noteInlineForm && notesContainer) {
     });
 }
 
-// ==========================================
-// 5. БЛОК "КАЛЕНДАРЬ" (С выбором месяца и года)
-// ==========================================
 const miniCalendarDays = document.querySelector('#miniCalendarDays');
 const miniCalMonthSelect = document.querySelector('#miniCalMonthSelect');
 const miniCalYearSelect = document.querySelector('#miniCalYearSelect');
@@ -549,7 +535,6 @@ if (miniCalendarDays && miniCalMonthSelect && miniCalYearSelect) {
 
     let displayDate = new Date();
 
-    // Заполняем месяцы в <select>
     monthNames.forEach(function (name, index) {
         const option = document.createElement('option');
         option.value = index;
@@ -557,8 +542,6 @@ if (miniCalendarDays && miniCalMonthSelect && miniCalYearSelect) {
         miniCalMonthSelect.appendChild(option);
     });
 
-    // Заполняем года в <select> с широким диапазоном (например, ±10 лет),
-    // чтобы появился удобный скролл ("листалка")
     const currentYear = new Date().getFullYear();
     const startYear = currentYear - 10;
     const endYear = currentYear + 10;
@@ -573,7 +556,6 @@ if (miniCalendarDays && miniCalMonthSelect && miniCalYearSelect) {
         const year = displayDate.getFullYear();
         const month = displayDate.getMonth();
 
-        // Если пролистали дальше диапазона — добавляем год динамически
         if (!miniCalYearSelect.querySelector(`option[value="${year}"]`)) {
             const opt = document.createElement('option');
             opt.value = year;
@@ -585,7 +567,6 @@ if (miniCalendarDays && miniCalMonthSelect && miniCalYearSelect) {
             }
         }
 
-        // Синхронизируем значения в select
         miniCalMonthSelect.value = month;
         miniCalYearSelect.value = year;
 
@@ -595,14 +576,12 @@ if (miniCalendarDays && miniCalMonthSelect && miniCalYearSelect) {
         const daysInMonth = new Date(year, month + 1, 0).getDate();
         const prevMonthLastDay = new Date(year, month, 0).getDate();
 
-        // Сдвиг для понедельника: вс (0) -> 6, пн (1) -> 0 и т.д.
         const shift = (firstDayIndex === 0) ? 6 : firstDayIndex - 1;
 
         const now = new Date();
         const isCurrentMonth = (now.getFullYear() === year && now.getMonth() === month);
         const todayDate = now.getDate();
 
-        // 1. Дни предыдущего месяца
         for (let i = shift; i > 0; i--) {
             const dayNum = prevMonthLastDay - i + 1;
             const dayDiv = document.createElement('div');
@@ -621,7 +600,6 @@ if (miniCalendarDays && miniCalMonthSelect && miniCalYearSelect) {
             miniCalendarDays.appendChild(dayDiv);
         }
 
-        // 2. Дни текущего месяца
         for (let day = 1; day <= daysInMonth; day++) {
             const dayDiv = document.createElement('div');
             dayDiv.className = 'day';
@@ -642,8 +620,6 @@ if (miniCalendarDays && miniCalMonthSelect && miniCalYearSelect) {
             miniCalendarDays.appendChild(dayDiv);
         }
 
-        // 3. Дни следующего месяца: заполняем ровно до 42 ячеек (6 строк по 7 дней),
-        // чтобы сетка всегда была идеально ровной и карточка не прыгала по высоте
         const totalRendered = shift + daysInMonth;
         const remainingDays = 42 - totalRendered;
         for (let nextDay = 1; nextDay <= remainingDays; nextDay++) {
@@ -664,19 +640,16 @@ if (miniCalendarDays && miniCalMonthSelect && miniCalYearSelect) {
         }
     }
 
-    // Выбор месяца из списка
     miniCalMonthSelect.addEventListener('change', function () {
         displayDate.setMonth(parseInt(this.value, 10));
         renderMiniCalendar();
     });
 
-    // Выбор года из списка
     miniCalYearSelect.addEventListener('change', function () {
         displayDate.setFullYear(parseInt(this.value, 10));
         renderMiniCalendar();
     });
 
-    // Стрелка "Предыдущий месяц"
     if (miniCalPrevBtn) {
         miniCalPrevBtn.addEventListener('click', function () {
             displayDate.setMonth(displayDate.getMonth() - 1);
@@ -684,7 +657,6 @@ if (miniCalendarDays && miniCalMonthSelect && miniCalYearSelect) {
         });
     }
 
-    // Стрелка "Следующий месяц"
     if (miniCalNextBtn) {
         miniCalNextBtn.addEventListener('click', function () {
             displayDate.setMonth(displayDate.getMonth() + 1);
@@ -695,9 +667,6 @@ if (miniCalendarDays && miniCalMonthSelect && miniCalYearSelect) {
     renderMiniCalendar();
 }
 
-// ==========================================
-// 6. БЛОК "МОИ ФАЙЛЫ"
-// ==========================================
 const addFileBtn = document.querySelector('#addFileBtn');
 const homeFileInput = document.querySelector('#homeFileInput');
 const filesContainer = document.querySelector('#filesContainer');

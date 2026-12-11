@@ -1,5 +1,5 @@
 function initHeader() {
-    const burgerBtn = document.getElementById('burgerToggleBtn');
+    const burgerBtn = document.querySelector('#burgerToggleBtn');
     const headerEl = burgerBtn?.closest('header');
     if (burgerBtn && headerEl) {
         burgerBtn.addEventListener('click', (e) => {
@@ -16,12 +16,12 @@ function initHeader() {
         });
     }
 
-    const wrapper = document.getElementById('notifWrapper');
-    const toggleBtn = document.getElementById('notifToggleBtn');
-    const dropdown = document.getElementById('notifDropdown');
-    const badge = document.getElementById('notifBadge');
-    const list = document.getElementById('notifList');
-    const readAllBtn = document.getElementById('notifReadAllBtn');
+    const wrapper = document.querySelector('#notifWrapper');
+    const toggleBtn = document.querySelector('#notifToggleBtn');
+    const dropdown = document.querySelector('#notifDropdown');
+    const badge = document.querySelector('#notifBadge');
+    const list = document.querySelector('#notifList');
+    const readAllBtn = document.querySelector('#notifReadAllBtn');
 
     if (!wrapper || !toggleBtn || !dropdown || !badge || !list) return;
 

@@ -1,9 +1,5 @@
 ﻿@import './base.css';
 
-body {
-    background-color: #F5F6FF;
-}
-
 .create-homework-card {
     max-width: 84rem;
     margin: 0 auto 10rem auto;

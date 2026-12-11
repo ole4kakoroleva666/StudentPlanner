@@ -1,11 +1,11 @@
 import './header.js';
 
 function initSchedule() {
-    const scheduleCardsEl = document.getElementById('scheduleCards');
-    const weekDateRangeEl = document.getElementById('weekDateRange');
-    const prevWeekBtn = document.getElementById('prevWeekBtn');
-    const nextWeekBtn = document.getElementById('nextWeekBtn');
-    const lessonsDataEl = document.getElementById('schedule-lessons');
+    const scheduleCardsEl = document.querySelector('#scheduleCards');
+    const weekDateRangeEl = document.querySelector('#weekDateRange');
+    const prevWeekBtn = document.querySelector('#prevWeekBtn');
+    const nextWeekBtn = document.querySelector('#nextWeekBtn');
+    const lessonsDataEl = document.querySelector('#schedule-lessons');
 
     if (!scheduleCardsEl || !weekDateRangeEl || !prevWeekBtn || !nextWeekBtn || !lessonsDataEl) return;
 

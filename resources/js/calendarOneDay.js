@@ -1,4 +1,4 @@
-﻿import './header.js';
+import './header.js';
 import { confirmDelete } from './confirmModal';
 
 const oneDayDateText = document.querySelector('#oneDayDateText');
@@ -191,7 +191,6 @@ if (dayTaskInput && tasksList) {
                 renderDayTasks();
             }
         } catch {
-            // ignore
         }
     });
 
@@ -212,7 +211,6 @@ if (dayTaskInput && tasksList) {
             const target = dayTasks.find((t) => t.id === id);
             if (target) target.completed = e.target.checked;
         } catch {
-            // ignore
         }
     });
 
@@ -245,7 +243,6 @@ if (dayTaskInput && tasksList) {
                 renderDayTasks();
             }
         } catch {
-            // ignore
         }
     });
 }

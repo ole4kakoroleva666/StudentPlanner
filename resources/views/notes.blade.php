@@ -54,25 +54,16 @@
                                 <button type="button" class="tb-btn tb-h1" data-cmd="h1" title="Заголовок 1">H1</button>
                                 <button type="button" class="tb-btn tb-h2" data-cmd="h2" title="Заголовок 2">H2</button>
                                 <button type="button" class="tb-btn tb-attach" data-action="attach" title="Прикрепить файл">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
-                                    </svg>
+                                    <span class="tb-icon tb-icon-attachment" aria-hidden="true"></span>
                                 </button>
                                 <button type="button" class="tb-btn tb-list" data-cmd="insertUnorderedList" title="Список">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                                        <line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/>
-                                        <circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor"/>
-                                    </svg>
+                                    <span class="tb-icon tb-icon-list" aria-hidden="true"></span>
                                 </button>
                                 <button type="button" class="tb-btn tb-undo" data-cmd="undo" title="Отменить">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>
-                                    </svg>
+                                    <span class="tb-icon tb-icon-undo" aria-hidden="true"></span>
                                 </button>
                                 <button type="button" class="tb-btn tb-redo" data-cmd="redo" title="Повторить">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>
-                                    </svg>
+                                    <span class="tb-icon tb-icon-redo" aria-hidden="true"></span>
                                 </button>
                             </div>
                             <input type="file" name="attachment" id="createNoteFileInput" class="hidden">
@@ -197,25 +188,16 @@
                                 <button type="button" class="tb-btn tb-h1" data-cmd="h1" title="Заголовок 1">H1</button>
                                 <button type="button" class="tb-btn tb-h2" data-cmd="h2" title="Заголовок 2">H2</button>
                                 <button type="button" class="tb-btn tb-attach" data-action="attach" title="Прикрепить файл">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
-                                    </svg>
+                                    <span class="tb-icon tb-icon-attachment" aria-hidden="true"></span>
                                 </button>
                                 <button type="button" class="tb-btn tb-list" data-cmd="insertUnorderedList" title="Список">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                                        <line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/>
-                                        <circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor"/>
-                                    </svg>
+                                    <span class="tb-icon tb-icon-list" aria-hidden="true"></span>
                                 </button>
                                 <button type="button" class="tb-btn tb-undo" data-cmd="undo" title="Отменить">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>
-                                    </svg>
+                                    <span class="tb-icon tb-icon-undo" aria-hidden="true"></span>
                                 </button>
                                 <button type="button" class="tb-btn tb-redo" data-cmd="redo" title="Повторить">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>
-                                    </svg>
+                                    <span class="tb-icon tb-icon-redo" aria-hidden="true"></span>
                                 </button>
                             </div>
                             <input type="file" name="attachment" id="editNoteFileInput" class="hidden">

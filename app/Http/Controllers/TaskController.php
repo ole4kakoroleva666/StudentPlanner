@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\Homework;
 use App\Models\Note;
 use App\Models\PersonalFile;
-use App\Models\ScheduleLesson;
 use App\Models\Task;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -43,19 +42,7 @@ class TaskController extends Controller
                      ])
                      ->values();
 
-        $scheduleData = ScheduleLesson::where('user_id', Auth::id())
-                     ->orderBy('time_range')
-                     ->get()
-                     ->map(fn (ScheduleLesson $l) => [
-                         'day_of_week' => (int) $l->day_of_week,
-                         'time'        => $l->time_range,
-                         'subject'     => $l->subject,
-                         'classroom'   => $l->classroom ?: '—',
-                         'teacher'     => $l->teacher ?: '—',
-                     ])
-                     ->values();
-
-        return view('index', compact('tasks', 'notes', 'files', 'homeworksData', 'scheduleData'));
+        return view('index', compact('tasks', 'notes', 'files', 'homeworksData'));
     }
 
     
@@ -77,28 +64,32 @@ class TaskController extends Controller
     {
         $validated = $request->validate([
             'task_text' => 'required|string|max:255',
-            'deadline'  => 'nullable|date',
+            'deadline' => 'nullable|date',
         ]);
 
         $task = Task::create([
-            'user_id'      => Auth::id(),
-            'title'        => $validated['task_text'],
-            'deadline'     => $validated['deadline'] ?? null,
-            'status'       => 'todo',
+            'user_id' => Auth::id(),
+            'title' => $validated['task_text'],
+            'deadline' => $validated['deadline'] ?? null,
+            'status' => 'todo',
             'is_completed' => false,
         ]);
 
         if ($request->wantsJson() || $request->ajax()) {
+            $deadline = $task->deadline;
+
+            $taskData = [
+                'id' => $task->id,
+                'title' => $task->title,
+                'deadline' => $deadline?->format('Y-m-d'),
+                'deadline_formatted' => $deadline?->format('d.m.y'),
+                'status' => $task->status,
+                'is_completed' => $task->is_completed,
+            ];
+
             return response()->json([
                 'success' => true,
-                'task'    => [
-                    'id'                 => $task->id,
-                    'title'              => $task->title,
-                    'deadline'           => $task->deadline ? $task->deadline->format('Y-m-d') : null,
-                    'deadline_formatted' => $task->deadline ? $task->deadline->format('d.m.y') : null,
-                    'status'             => $task->status,
-                    'is_completed'       => $task->is_completed,
-                ],
+                'task' => $taskData,
             ]);
         }
 

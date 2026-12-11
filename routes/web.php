@@ -32,7 +32,6 @@ Route::post('/login', [AuthController::class, 'login']);
 Route::middleware('auth')->group(function () {
 
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-
     Route::get('/task', [TaskController::class, 'taskPage'])->name('task');
     Route::post('/tasks', [TaskController::class, 'store'])->name('tasks.store');
     Route::patch('/tasks/{task}/toggle', [TaskController::class, 'toggle'])->name('tasks.toggle');
@@ -74,7 +73,4 @@ Route::middleware('auth')->group(function () {
     Route::get('/calendarOneDay', [CalendarController::class, 'oneDay'])->name('calendar.oneDay');
     Route::get('/calendar/events', [CalendarController::class, 'events'])->name('calendar.events');
     Route::get('/calendar/day', [CalendarController::class, 'dayData'])->name('calendar.day');
-    Route::post('/calendar/day-notes', [CalendarController::class, 'storeDayNote'])->name('calendar.day-notes.store');
-    Route::patch('/calendar/day-notes/{dayNote}/toggle', [CalendarController::class, 'toggleDayNote'])->name('calendar.day-notes.toggle');
-    Route::delete('/calendar/day-notes/{dayNote}', [CalendarController::class, 'destroyDayNote'])->name('calendar.day-notes.destroy');
 });

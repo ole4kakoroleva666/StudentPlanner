@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\DayNote;
 use App\Models\DefaultScheduleLesson;
 use App\Models\Homework;
 use App\Models\ScheduleLesson;
@@ -45,16 +44,6 @@ class CalendarController extends Controller
             ->get()
             ->groupBy(fn (Homework $hw) => $hw->deadline->format('Y-m-d'));
 
-        $notesByDate = DayNote::where('user_id', $userId)
-            ->whereBetween('date', [$start->toDateString(), $end->toDateString()])
-            ->get()
-            ->groupBy(fn (DayNote $n) => $n->date->format('Y-m-d'));
-
-        $tasksByDate = Task::where('user_id', $userId)
-            ->whereBetween('deadline', [$start->toDateString(), $end->toDateString()])
-            ->get()
-            ->groupBy(fn (Task $t) => $t->deadline->format('Y-m-d'));
-
         $result = [];
         for ($d = 1; $d <= $start->daysInMonth; $d++) {
             $date = Carbon::createFromDate($year, $month, $d);
@@ -67,11 +56,10 @@ class CalendarController extends Controller
                 ? $dayLessons
                 : $defaultLessonsByDay->get($isoDay, collect()))->count();
             $hwCount = $homeworksByDate->get($dateStr)?->count() ?? 0;
-            $tasksCount = $tasksByDate->get($dateStr)?->count() ?? 0;
 
             $result[$dateStr] = [
                 'lessons'  => $lessonsCount,
-                'homework' => $hwCount + $tasksCount,
+                'homework' => $hwCount,
             ];
         }
 
@@ -130,52 +118,4 @@ class CalendarController extends Controller
         ]);
     }
 
-    public function storeDayNote(Request $request)
-    {
-        $validated = $request->validate([
-            'date'    => 'required|date',
-            'content' => 'required|string|max:255',
-        ]);
-
-        $note = DayNote::create([
-            'user_id'      => Auth::id(),
-            'date'         => $validated['date'],
-            'content'      => $validated['content'],
-            'is_completed' => false,
-        ]);
-
-        return response()->json([
-            'success' => true,
-            'note'    => [
-                'id'        => $note->id,
-                'text'      => $note->content,
-                'completed' => false,
-            ],
-        ], 201);
-    }
-
-    public function toggleDayNote(DayNote $dayNote)
-    {
-        if ($dayNote->user_id !== Auth::id()) {
-            return response()->json(['error' => 'Доступ запрещён'], 403);
-        }
-
-        $dayNote->update(['is_completed' => !$dayNote->is_completed]);
-
-        return response()->json([
-            'success'      => true,
-            'is_completed' => (bool) $dayNote->is_completed,
-        ]);
-    }
-
-    public function destroyDayNote(DayNote $dayNote)
-    {
-        if ($dayNote->user_id !== Auth::id()) {
-            return response()->json(['error' => 'Доступ запрещён'], 403);
-        }
-
-        $dayNote->delete();
-
-        return response()->json(['success' => true]);
-    }
 }

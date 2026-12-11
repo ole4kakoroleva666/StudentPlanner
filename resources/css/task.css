@@ -1,12 +1,6 @@
 @import './base.css';
 
-body {
-    background-color: #F5F6FF;
-}
-
-.task-create-card,
-.tasks-toolbar,
-.tasks-list {
+.task-create-card, .tasks-toolbar, .tasks-list {
     max-width: 90rem;
     margin-left: auto;
     margin-right: auto;

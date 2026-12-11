@@ -2,7 +2,7 @@
 import { confirmDelete } from './confirmModal.js';
 
 function init() {
-    const page = document.getElementById('profilePage');
+    const page = document.querySelector('#profilePage');
     if (!page) return;
 
     const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
@@ -11,7 +11,7 @@ function init() {
     const infoUrl = page.dataset.infoUrl;
     const passwordUrl = page.dataset.passwordUrl;
 
-    const toastEl = document.getElementById('profileToast');
+    const toastEl = document.querySelector('#profileToast');
     let toastTimer = null;
 
     function showToast(message, isError = false) {
@@ -25,10 +25,10 @@ function init() {
         }, 3000);
     }
 
-    const avatarInput = document.getElementById('avatarInput');
-    const avatarImage = document.getElementById('avatarImage');
-    const avatarDropzone = document.getElementById('avatarDropzone');
-    const deleteAvatarBtn = document.getElementById('deleteAvatarBtn');
+    const avatarInput = document.querySelector('#avatarInput');
+    const avatarImage = document.querySelector('#avatarImage');
+    const avatarDropzone = document.querySelector('#avatarDropzone');
+    const deleteAvatarBtn = document.querySelector('#deleteAvatarBtn');
     const headerAvatarImg = document.querySelector('[data-header-avatar]');
 
     function syncHeaderAvatar(url, isCustom) {
@@ -152,8 +152,8 @@ function init() {
         }
     });
 
-    const nicknameEl = document.getElementById('profileNickname');
-    const groupBadgeEl = document.getElementById('profileGroupBadge');
+    const nicknameEl = document.querySelector('#profileNickname');
+    const groupBadgeEl = document.querySelector('#profileGroupBadge');
 
     function closeEditor(fieldName) {
         const field = page.querySelector(`.profile-item[data-field="${fieldName}"]`);
@@ -202,7 +202,7 @@ function init() {
             const fieldName = btn.dataset.cancel;
             if (fieldName === 'password') {
                 ['currentPassword', 'newPassword', 'newPasswordConfirm'].forEach((id) => {
-                    const input = document.getElementById(id);
+                    const input = document.querySelector(`#${id}`);
                     if (input) input.value = '';
                 });
             }
@@ -223,9 +223,9 @@ function init() {
 
             try {
                 if (fieldName === 'password') {
-                    const currentPassword = document.getElementById('currentPassword')?.value || '';
-                    const password = document.getElementById('newPassword')?.value || '';
-                    const passwordConfirmation = document.getElementById('newPasswordConfirm')?.value || '';
+                    const currentPassword = document.querySelector('#currentPassword')?.value || '';
+                    const password = document.querySelector('#newPassword')?.value || '';
+                    const passwordConfirmation = document.querySelector('#newPasswordConfirm')?.value || '';
 
                     const response = await fetch(passwordUrl, {
                         method: 'PATCH',
@@ -253,7 +253,7 @@ function init() {
                     }
 
                     ['currentPassword', 'newPassword', 'newPasswordConfirm'].forEach((id) => {
-                        const input = document.getElementById(id);
+                        const input = document.querySelector(`#${id}`);
                         if (input) input.value = '';
                     });
                     closeEditor('password');

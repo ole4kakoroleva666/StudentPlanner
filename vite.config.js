@@ -5,7 +5,6 @@ export default defineConfig({
     plugins: [
         laravel({
             input: [
-                // Все ваши CSS-файлы со скриншота:
                 'resources/css/base.css',
                 'resources/css/style.css',
                 'resources/css/calendar.css',
@@ -22,7 +21,6 @@ export default defineConfig({
                 'resources/css/register.css',
                 'resources/css/error.css',
 
-                // Ваши JS-скрипты под каждую страницу:
                 'resources/js/index.js',
                 'resources/js/task.js',
                 'resources/js/notes.js',
@@ -32,7 +30,6 @@ export default defineConfig({
                 'resources/js/profile.js',
                 'resources/js/calendar.js',
                 'resources/js/calendarOneDay.js',
-                'resources/js/welcome.js',
                 'resources/js/shedule.js',
             ],
             refresh: true,

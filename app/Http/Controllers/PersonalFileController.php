@@ -63,7 +63,7 @@ class PersonalFileController extends Controller
             abort(403, 'Доступ запрещён');
         }
 
-        /** @var \Illuminate\Filesystem\FilesystemAdapter $disk */
+         
         $disk = Storage::disk('local');
 
         if (!$disk->exists($file->stored_path)) {

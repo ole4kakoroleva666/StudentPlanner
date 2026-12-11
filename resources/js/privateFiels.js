@@ -3,11 +3,11 @@ import { confirmDelete } from './confirmModal';
 
 function init() {
     const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
-    const filesList = document.getElementById('filesList');
-    const fileInput = document.getElementById('file-upload');
-    const fileUploadLabel = document.getElementById('fileUploadLabel');
-    const uploadDropzone = document.getElementById('uploadDropzone');
-    const uploadStatus = document.getElementById('uploadFileStatus');
+    const filesList = document.querySelector('#filesList');
+    const fileInput = document.querySelector('#file-upload');
+    const fileUploadLabel = document.querySelector('#fileUploadLabel');
+    const uploadDropzone = document.querySelector('#uploadDropzone');
+    const uploadStatus = document.querySelector('#uploadFileStatus');
 
     if (!filesList || !fileInput) {
         return;
@@ -48,7 +48,7 @@ function init() {
 
     function ensureEmptyState() {
         const hasRows = filesList.querySelector('.file-row') !== null;
-        let emptyEl = document.getElementById('filesEmptyState');
+        let emptyEl = document.querySelector('#filesEmptyState');
 
         if (!hasRows && !emptyEl) {
             emptyEl = document.createElement('div');

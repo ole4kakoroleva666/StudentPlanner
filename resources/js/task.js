@@ -27,32 +27,30 @@ function escapeHtml(text) {
 }
 
 function hideEmptyState() {
-    const empty = document.querySelector('#emptyState');
-    if (empty) empty.remove();
+    document.querySelector('#emptyState')?.remove();
 }
 
 function showEmptyStateIfNeeded() {
     if (!tasksContainer) return;
-    const visibleTasks = Array.from(tasksContainer.querySelectorAll('.task-item')).filter(
-        el => !el.classList.contains('hidden')
-    );
-    let empty = document.querySelector('#emptyState');
+    const visibleTasks = tasksContainer.querySelectorAll('.task-item:not(.hidden)');
+    const empty = document.querySelector('#emptyState');
 
-    if (visibleTasks.length === 0) {
-        if (!empty) {
-            empty = document.createElement('div');
-            empty.className = 'empty-state';
-            empty.id = 'emptyState';
-            let msg = 'В этой категории пока нет задач.';
-            if (currentFilter === 'todo') msg = 'Все задачи распределены! Добавьте новую задачу выше.';
-            if (currentFilter === 'in_progress') msg = 'Сейчас ничего нет в работе. Нажмите «В работу» на любой задаче!';
-            if (currentFilter === 'completed') msg = 'Выполненных задач пока нет.';
-            empty.innerHTML = `<p>${msg}</p>`;
-            tasksContainer.appendChild(empty);
-        }
-    } else {
-        if (empty) empty.remove();
+    if (visibleTasks.length) {
+        empty?.remove();
+        return;
     }
+
+    if (empty) return;
+
+    const emptyState = document.createElement('div');
+    emptyState.className = 'empty-state';
+    emptyState.id = 'emptyState';
+    let msg = 'В этой категории пока нет задач.';
+    if (currentFilter === 'todo') msg = 'Все задачи распределены! Добавьте новую задачу выше.';
+    if (currentFilter === 'in_progress') msg = 'Сейчас ничего нет в работе. Нажмите «В работу» на любой задаче!';
+    if (currentFilter === 'completed') msg = 'Выполненных задач пока нет.';
+    emptyState.innerHTML = `<p>${msg}</p>`;
+    tasksContainer.appendChild(emptyState);
 }
 
 function updateCounters() {
